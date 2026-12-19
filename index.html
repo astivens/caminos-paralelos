@@ -1,883 +1,1590 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>Mural: Jaime Garzón y el Derecho a la Diferencia</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1c1017">
+<title>Carta entre Flores · puntos</title>
+<!-- Tipografías: si no hay internet, se usan las de sistema (Georgia / cursiva). -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Inter:wght@400;600;700&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Lora:ital,wght@0,400;0,500;1,400&display=swap">
 <style>
-*, *::before, *::after {
-  -webkit-box-sizing: border-box;
-  box-sizing: border-box;
-  margin: 0; padding: 0;
-}
-
 :root {
-  --carbon: #111111;
-  --paper: #F5F2EB;
-  --brick: #9B3B28;
-  --brick-dark: #6E2519;
-  --amarillo: #F5C518;
-  --gris: #888888;
-  --blanco: #FFFFFF;
-  --card-bg: #1E1E1E;
-  --card-border: rgba(245,242,235,0.10);
-  --safe-top: env(safe-area-inset-top, 0px);
-  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --ink: #3d2a2c;
+  --accent: #9c3550;
+  --fs: 16px;   /* lo ajusta letter.js para que el texto entre */
+  --w: 400px;   /* ancho de la carta abierta */
+  --ew: 300px;  /* ancho del sobre */
 }
 
-html {
-  /* NO scroll-behavior: smooth — causa bugs en iOS Safari */
-  -webkit-text-size-adjust: 100%;
-  text-size-adjust: 100%;
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  -webkit-tap-highlight-color: transparent;
 }
 
 body {
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
-  background: var(--carbon);
-  color: var(--paper);
-  overflow-x: hidden;
-  /* Mejora scroll en iOS */
-  -webkit-overflow-scrolling: touch;
+  background: radial-gradient(120% 90% at 50% 30%, #3b1f2d 0%, #22121b 48%, #110a0e 100%);
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
 }
 
-/* ── ANIMACIONES BASE ── */
-.reveal {
-  opacity: 0;
-  -webkit-transform: translateY(28px);
-  transform: translateY(28px);
-  -webkit-transition: opacity 0.6s cubic-bezier(0.4,0,0.2,1), -webkit-transform 0.6s cubic-bezier(0.4,0,0.2,1);
-  transition: opacity 0.6s cubic-bezier(0.4,0,0.2,1), transform 0.6s cubic-bezier(0.4,0,0.2,1);
-}
-.reveal.visible {
-  opacity: 1;
-  -webkit-transform: translateY(0);
-  transform: translateY(0);
-}
-.reveal-left {
-  opacity: 0;
-  -webkit-transform: translateX(-28px);
-  transform: translateX(-28px);
-  -webkit-transition: opacity 0.6s cubic-bezier(0.4,0,0.2,1), -webkit-transform 0.6s cubic-bezier(0.4,0,0.2,1);
-  transition: opacity 0.6s cubic-bezier(0.4,0,0.2,1), transform 0.6s cubic-bezier(0.4,0,0.2,1);
-}
-.reveal-left.visible { opacity: 1; -webkit-transform: translateX(0); transform: translateX(0); }
-.reveal-right {
-  opacity: 0;
-  -webkit-transform: translateX(28px);
-  transform: translateX(28px);
-  -webkit-transition: opacity 0.6s cubic-bezier(0.4,0,0.2,1), -webkit-transform 0.6s cubic-bezier(0.4,0,0.2,1);
-  transition: opacity 0.6s cubic-bezier(0.4,0,0.2,1), transform 0.6s cubic-bezier(0.4,0,0.2,1);
-}
-.reveal-right.visible { opacity: 1; -webkit-transform: translateX(0); transform: translateX(0); }
-
-.delay-1 { -webkit-transition-delay: 0.1s; transition-delay: 0.1s; }
-.delay-2 { -webkit-transition-delay: 0.22s; transition-delay: 0.22s; }
-.delay-3 { -webkit-transition-delay: 0.36s; transition-delay: 0.36s; }
-.delay-4 { -webkit-transition-delay: 0.5s; transition-delay: 0.5s; }
-
-/* ── NAV ── */
-nav {
+#stage {
   position: fixed;
-  top: 0; left: 0; right: 0;
-  z-index: 200;
-  /* Safe area para el notch de iPhone */
-  padding-top: calc(0.9rem + var(--safe-top));
-  padding-bottom: 0.9rem;
-  padding-left: 1.2rem;
-  padding-right: 1.2rem;
-  display: -webkit-box;
-  display: -webkit-flex;
-  display: flex;
-  -webkit-box-pack: justify;
-  -webkit-justify-content: space-between;
-  justify-content: space-between;
-  -webkit-box-align: center;
-  -webkit-align-items: center;
-  align-items: center;
-  background: rgba(17,17,17,0.93);
-  /* Prefijos completos para blur en iOS */
-  -webkit-backdrop-filter: blur(16px) saturate(180%);
-  backdrop-filter: blur(16px) saturate(180%);
-  border-bottom: 1px solid rgba(245,242,235,0.08);
-}
-.nav-logo {
-  font-family: 'Permanent Marker', cursive;
-  font-size: 1.1rem;
-  color: var(--amarillo);
-  letter-spacing: 0.05em;
-}
-.nav-title {
-  font-size: 0.65rem;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-  color: rgba(245,242,235,0.45);
-}
-
-/* ── HERO ── */
-.hero {
-  /* Fallback primero, luego override con -webkit-fill-available para iOS */
-  min-height: 100vh;
-  min-height: -webkit-fill-available;
-  display: -webkit-box;
-  display: -webkit-flex;
-  display: flex;
-  -webkit-box-orient: vertical;
-  -webkit-box-direction: normal;
-  -webkit-flex-direction: column;
-  flex-direction: column;
-  -webkit-box-pack: center;
-  -webkit-justify-content: center;
-  justify-content: center;
-  -webkit-box-align: center;
-  -webkit-align-items: center;
-  align-items: center;
-  text-align: center;
-  /* Padding seguro para notch */
-  padding-top: calc(7rem + var(--safe-top));
-  padding-bottom: calc(5rem + var(--safe-bottom));
-  padding-left: 1.5rem;
-  padding-right: 1.5rem;
-  position: relative;
-  background: var(--carbon);
+  inset: 0;
   overflow: hidden;
 }
-.hero::before {
-  content: '';
+
+/* ---------------- ramo ---------------- */
+
+.glow {
   position: absolute;
-  top: 0; left: 0; right: 0; bottom: 0; /* inset no soportado en iOS < 14.5 */
-  background: -webkit-radial-gradient(50% 60%, ellipse, rgba(155,59,40,0.18) 0%, transparent 70%);
-  background: radial-gradient(ellipse at 50% 60%, rgba(155,59,40,0.18) 0%, transparent 70%);
+  border-radius: 50%;
   pointer-events: none;
-}
-.hero::after {
-  content: '';
-  position: absolute;
-  top: 0; left: 0; right: 0; bottom: 0;
-  background-image:
-    -webkit-linear-gradient(rgba(245,242,235,0.04) 1px, transparent 1px),
-    -webkit-linear-gradient(left, rgba(245,242,235,0.04) 1px, transparent 1px);
-  background-image:
-    linear-gradient(rgba(245,242,235,0.04) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(245,242,235,0.04) 1px, transparent 1px);
-  background-size: 36px 36px;
-  pointer-events: none;
+  background: radial-gradient(closest-side, rgba(255, 175, 195, 0.16), rgba(255, 175, 195, 0));
 }
 
-/* Animaciones hero: se declaran con -webkit- para Safari antiguo */
-.hero-eyebrow {
-  font-size: 0.68rem;
-  letter-spacing: 0.28em;
-  text-transform: uppercase;
-  color: var(--amarillo);
-  margin-bottom: 1.6rem;
-  font-weight: 600;
-  opacity: 0;
-  -webkit-animation: fadeInDown 0.7s 0.2s cubic-bezier(0.4,0,0.2,1) both;
-  animation: fadeInDown 0.7s 0.2s cubic-bezier(0.4,0,0.2,1) both;
+.bouquet {
+  position: absolute;
+  transform-origin: 50% 100%;
 }
-.hero-title {
-  font-family: 'Permanent Marker', cursive;
-  font-size: 3rem; /* valor fijo — iOS Safari antiguo no soporta clamp() bien */
-  line-height: 1.08;
-  color: var(--paper);
-  max-width: 340px;
-  opacity: 0;
-  -webkit-animation: fadeInUp 0.8s 0.4s cubic-bezier(0.4,0,0.2,1) both;
-  animation: fadeInUp 0.8s 0.4s cubic-bezier(0.4,0,0.2,1) both;
-}
-/* clamp() solo para iOS 15+ / Safari 15.4+ */
-@supports (font-size: clamp(1rem, 1vw, 2rem)) {
-  .hero-title { font-size: clamp(2.6rem, 11vw, 5rem); }
-}
-.hero-title .hl {
-  color: var(--amarillo);
+
+.bouquet svg {
   display: block;
-  position: relative;
-}
-.hero-title .hl::after {
-  content: '';
-  position: absolute;
-  left: 0; bottom: -4px;
-  width: 100%; height: 3px;
-  background: var(--brick);
-  -webkit-transform: scaleX(0);
-  transform: scaleX(0);
-  -webkit-transform-origin: left;
-  transform-origin: left;
-  -webkit-animation: lineGrow 0.6s 1.2s ease both;
-  animation: lineGrow 0.6s 1.2s ease both;
-}
-.hero-desc {
-  margin-top: 2rem;
-  max-width: 320px;
-  font-size: 1rem;
-  font-style: italic;
-  color: rgba(245,242,235,0.78);
-  line-height: 1.75;
-  font-family: 'Playfair Display', serif;
-  opacity: 0;
-  -webkit-animation: fadeInUp 0.8s 0.7s cubic-bezier(0.4,0,0.2,1) both;
-  animation: fadeInUp 0.8s 0.7s cubic-bezier(0.4,0,0.2,1) both;
-}
-.hero-desc strong {
-  color: var(--paper);
-  font-style: normal;
-  font-family: 'Permanent Marker', cursive;
-  font-size: 1.15em;
-}
-
-.scroll-cue {
-  position: absolute;
-  bottom: calc(2rem + var(--safe-bottom));
-  left: 50%;
-  -webkit-transform: translateX(-50%);
-  transform: translateX(-50%);
-  display: -webkit-box;
-  display: -webkit-flex;
-  display: flex;
-  -webkit-box-orient: vertical;
-  -webkit-box-direction: normal;
-  -webkit-flex-direction: column;
-  flex-direction: column;
-  -webkit-box-align: center;
-  -webkit-align-items: center;
-  align-items: center;
-  gap: 6px;
-  opacity: 0;
-  -webkit-animation: fadeIn 1s 1.4s ease both;
-  animation: fadeIn 1s 1.4s ease both;
-}
-.scroll-cue span {
-  font-size: 0.62rem;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  color: rgba(245,242,235,0.35);
-}
-.scroll-cue::after {
-  content: '';
-  width: 1px;
-  height: 36px;
-  background: -webkit-linear-gradient(var(--amarillo), transparent);
-  background: linear-gradient(var(--amarillo), transparent);
-  -webkit-animation: scrollLine 1.8s 1.8s ease-in-out infinite;
-  animation: scrollLine 1.8s 1.8s ease-in-out infinite;
-}
-
-/* ── KEYFRAMES con prefijos ── */
-@-webkit-keyframes fadeInDown {
-  from { opacity:0; -webkit-transform:translateY(-16px); transform:translateY(-16px); }
-  to   { opacity:1; -webkit-transform:translateY(0); transform:translateY(0); }
-}
-@keyframes fadeInDown {
-  from { opacity:0; transform:translateY(-16px); }
-  to   { opacity:1; transform:translateY(0); }
-}
-@-webkit-keyframes fadeInUp {
-  from { opacity:0; -webkit-transform:translateY(20px); transform:translateY(20px); }
-  to   { opacity:1; -webkit-transform:translateY(0); transform:translateY(0); }
-}
-@keyframes fadeInUp {
-  from { opacity:0; transform:translateY(20px); }
-  to   { opacity:1; transform:translateY(0); }
-}
-@-webkit-keyframes fadeIn {
-  from { opacity:0; } to { opacity:1; }
-}
-@keyframes fadeIn {
-  from { opacity:0; } to { opacity:1; }
-}
-@-webkit-keyframes lineGrow {
-  to { -webkit-transform: scaleX(1); transform: scaleX(1); }
-}
-@keyframes lineGrow {
-  to { transform: scaleX(1); }
-}
-@-webkit-keyframes scrollLine {
-  0%,100% { opacity:0.4; }
-  50%      { opacity:1; }
-}
-@keyframes scrollLine {
-  0%,100% { opacity:0.4; }
-  50%      { opacity:1; }
-}
-@-webkit-keyframes pulse {
-  0%,100% { -webkit-box-shadow: 0 0 0 0 rgba(245,197,24,0.4); box-shadow: 0 0 0 0 rgba(245,197,24,0.4); }
-  50%      { -webkit-box-shadow: 0 0 0 10px rgba(245,197,24,0); box-shadow: 0 0 0 10px rgba(245,197,24,0); }
-}
-@keyframes pulse {
-  0%,100% { box-shadow: 0 0 0 0 rgba(245,197,24,0.4); }
-  50%      { box-shadow: 0 0 0 10px rgba(245,197,24,0); }
-}
-
-/* ── SEPARADOR MURO ── */
-.wall-divider {
   width: 100%;
-  height: 60px;
-  background: -webkit-linear-gradient(top, var(--carbon) 0%, var(--brick-dark) 100%);
-  background: linear-gradient(180deg, var(--carbon) 0%, var(--brick-dark) 100%);
-  display: -webkit-box;
-  display: -webkit-flex;
-  display: flex;
-  -webkit-box-align: end;
-  -webkit-align-items: flex-end;
-  align-items: flex-end;
-  padding: 0 1.5rem 0.8rem;
-}
-.wall-divider span {
-  font-family: 'Permanent Marker', cursive;
-  font-size: 0.7rem;
-  color: rgba(245,242,235,0.4);
-  letter-spacing: 0.08em;
+  height: 100%;
+  overflow: visible;
 }
 
-/* ── BRICK ZONE ── */
-.brick-zone {
-  background-color: var(--brick-dark);
-  background-image:
-    -webkit-repeating-linear-gradient(90deg, transparent, transparent 20px, rgba(0,0,0,0.3) 20px, rgba(0,0,0,0.3) 23px),
-    -webkit-repeating-linear-gradient(0deg, transparent, transparent 55px, rgba(0,0,0,0.15) 55px, rgba(0,0,0,0.15) 57px);
-  background-image:
-    repeating-linear-gradient(180deg, transparent, transparent 20px, rgba(0,0,0,0.3) 20px, rgba(0,0,0,0.3) 23px),
-    repeating-linear-gradient(90deg, transparent, transparent 55px, rgba(0,0,0,0.15) 55px, rgba(0,0,0,0.15) 57px);
-  padding: 3rem 1.5rem 4rem;
-}
-.plazoleta-title {
-  text-align: center;
-  font-family: 'Permanent Marker', cursive;
-  font-size: 3rem;
-  line-height: 1.1;
-  color: var(--blanco);
-  text-shadow: 3px 3px 0 #000, -1px -1px 0 #000, 5px 5px 8px rgba(0,0,0,0.6);
-  margin-bottom: 0.6rem;
-}
-@supports (font-size: clamp(1rem, 1vw, 2rem)) {
-  .plazoleta-title { font-size: clamp(2.4rem, 13vw, 4.5rem); }
-}
-.plazoleta-sub {
-  text-align: center;
-  font-size: 0.72rem;
-  letter-spacing: 0.22em;
-  color: rgba(245,242,235,0.75);
-  text-transform: uppercase;
-  margin-bottom: 3rem;
-}
+/* ---------------- sobre ---------------- */
 
-/* ── CONTEXTO CARD ── */
-.contexto-card {
-  background: rgba(0,0,0,0.5);
-  border: 1px solid rgba(245,242,235,0.18);
-  border-radius: 2px;
-  padding: 2rem 1.5rem;
-  margin-top: 1rem;
-}
-.eyebrow {
-  font-size: 0.66rem;
-  letter-spacing: 0.28em;
-  text-transform: uppercase;
-  color: var(--amarillo);
-  font-weight: 700;
-  margin-bottom: 0.8rem;
-}
-.section-title {
-  font-family: 'Playfair Display', serif;
-  font-size: 1.7rem;
-  font-weight: 700;
-  color: var(--blanco);
-  line-height: 1.2;
-  margin-bottom: 1rem;
-}
-@supports (font-size: clamp(1rem, 1vw, 2rem)) {
-  .section-title { font-size: clamp(1.5rem, 6vw, 2.2rem); }
-}
-.sep {
-  width: 36px; height: 3px;
-  background: var(--amarillo);
-  margin-bottom: 1.4rem;
-}
-.body-text {
-  font-size: 0.95rem;
-  line-height: 1.85;
-  color: rgba(245,242,235,0.92);
-}
-.body-text p + p { margin-top: 1rem; }
-.body-text strong { color: var(--blanco); font-weight: 700; }
-
-/* ── ELEMENTOS VISUALES ── */
-.elementos-section {
-  background: #161616;
-  padding: 3.5rem 1.5rem;
-}
-.elementos-header { margin-bottom: 2rem; }
-
-.cards-stack {
-  display: -webkit-box;
-  display: -webkit-flex;
-  display: flex;
-  -webkit-box-orient: vertical;
-  -webkit-box-direction: normal;
-  -webkit-flex-direction: column;
-  flex-direction: column;
-  gap: 2px;
-}
-.el-card {
-  background: var(--card-bg);
-  border-left: 3px solid transparent;
-  padding: 1.8rem 1.5rem;
-  position: relative;
-  overflow: hidden;
-}
-.el-card.card-a { border-left-color: var(--amarillo); }
-.el-card.card-b { border-left-color: var(--brick); }
-.el-card.card-c { border-left-color: #6B9E6B; }
-
-.el-card::before {
-  content: attr(data-ltr);
+.env-back,
+.env-front,
+.env-flap,
+.letter {
   position: absolute;
-  top: -0.5rem; right: 1rem;
-  font-family: 'Permanent Marker', cursive;
-  font-size: 4.5rem;
-  line-height: 1;
-  color: rgba(245,242,235,0.05);
-  pointer-events: none;
+  left: 0;
+  top: 0;
+  will-change: transform, opacity;
 }
-.card-tag {
-  font-size: 0.62rem;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  font-weight: 700;
-  margin-bottom: 0.6rem;
-}
-.card-a .card-tag { color: var(--amarillo); }
-.card-b .card-tag { color: #D97060; }
-.card-c .card-tag { color: #6B9E6B; }
-.card-title {
-  font-family: 'Playfair Display', serif;
-  font-size: 1.1rem;
-  color: var(--blanco);
-  margin-bottom: 0.9rem;
-  font-weight: 700;
-  line-height: 1.3;
-}
-.card-body {
-  font-size: 0.9rem;
-  line-height: 1.8;
-  color: rgba(245,242,235,0.88);
-}
-.card-sig {
-  margin-top: 1rem;
-  padding-top: 1rem;
-  border-top: 1px solid rgba(245,242,235,0.12);
-  font-size: 0.85rem;
-  font-style: italic;
-  line-height: 1.7;
-  font-family: 'Playfair Display', serif;
-}
-.card-a .card-sig { color: rgba(245,197,24,0.9); }
-.card-b .card-sig { color: rgba(217,112,96,0.9); }
-.card-c .card-sig { color: rgba(107,158,107,0.9); }
 
-/* ── QUOTE ── */
-.quote-section {
-  background: var(--paper);
-  padding: 4rem 1.5rem;
-  text-align: center;
-  position: relative;
-  overflow: hidden;
+.env-back {
+  z-index: 2;
+  border-radius: 6px;
+  background: linear-gradient(#b4677a, #cf8c98);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
 }
-.quote-section::before {
-  content: '\201C'; /* Entidad HTML para evitar problemas de encoding */
-  font-family: 'Playfair Display', serif;
-  font-size: 14rem;
+
+.env-front {
+  z-index: 4;
+  filter: drop-shadow(0 -2px 3px rgba(70, 20, 35, 0.28));
+}
+
+.env-front-inner {
   position: absolute;
-  top: -3rem; left: 50%;
-  -webkit-transform: translateX(-50%);
-  transform: translateX(-50%);
-  color: rgba(17,17,17,0.06);
-  line-height: 1;
-  pointer-events: none;
-}
-.quote-text {
-  font-family: 'Playfair Display', serif;
-  font-size: 1.3rem;
-  line-height: 1.65;
-  font-style: italic;
-  color: #111;
-  max-width: 340px;
-  margin: 0 auto;
-  position: relative;
-}
-@supports (font-size: clamp(1rem, 1vw, 2rem)) {
-  .quote-text { font-size: clamp(1.2rem, 5vw, 1.8rem); }
-}
-.diferente {
-  font-style: normal;
-  font-family: 'Permanent Marker', cursive;
-  font-size: 1.35em;
-  color: var(--brick);
-  display: inline-block;
-  border-bottom: 4px solid var(--amarillo);
-  line-height: 1.1;
-  -webkit-animation: pulse 2.5s ease-in-out infinite;
-  animation: pulse 2.5s ease-in-out infinite;
-}
-.quote-attr {
-  margin-top: 2rem;
-  font-size: 0.7rem;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--gris);
-  line-height: 2;
-  max-width: 300px;
-  margin-left: auto;
-  margin-right: auto;
-}
-.sep-brick {
-  width: 36px; height: 3px;
-  background: var(--brick);
-  margin: 1.5rem auto;
+  inset: 0;
+  border-radius: 0 0 6px 6px;
+  clip-path: polygon(0 0, 50% 54%, 100% 0, 100% 100%, 0 100%);
+  background: linear-gradient(175deg, #f6d3d7, #e9b3ba);
 }
 
-/* ── ESTADÍSTICAS ── */
-.stats-section {
-  background: #0f0f0f;
-  padding: 3.5rem 1.5rem;
-}
-.stats-grid {
-  display: -webkit-box;
-  display: -webkit-flex;
-  display: flex;
-  -webkit-flex-wrap: wrap;
-  flex-wrap: wrap;
-  gap: 2px;
-  margin-top: 2rem;
-}
-.stat-box {
-  -webkit-box-flex: 1;
-  -webkit-flex: 1 1 calc(50% - 1px);
-  flex: 1 1 calc(50% - 1px);
-  background: var(--card-bg);
-  padding: 1.8rem 1rem;
-  text-align: center;
-  border: 1px solid var(--card-border);
-  position: relative;
-  overflow: hidden;
-}
-.stat-box::after {
+/* solapas laterales del bolsillo, en otro tono */
+.env-front-inner::before,
+.env-front-inner::after {
   content: '';
   position: absolute;
-  bottom: 0; left: 0; right: 0;
-  height: 2px;
-  background: var(--amarillo);
-  -webkit-transform: scaleX(0);
-  transform: scaleX(0);
-  -webkit-transition: -webkit-transform 0.6s ease;
-  transition: transform 0.6s ease;
+  inset: 0;
 }
-.stat-box.visible::after {
-  -webkit-transform: scaleX(1);
-  transform: scaleX(1);
+.env-front-inner::before {
+  clip-path: polygon(0 0, 52% 60%, 0 100%);
+  background: linear-gradient(90deg, #efc3c8, #f6d5d8);
 }
-.stat-num {
-  display: block;
-  font-family: 'Permanent Marker', cursive;
-  font-size: 2.2rem;
-  color: var(--amarillo);
-  line-height: 1;
-  margin-bottom: 0.5rem;
-}
-.stat-label {
-  font-size: 0.72rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: rgba(245,242,235,0.72);
-  line-height: 1.5;
+.env-front-inner::after {
+  clip-path: polygon(100% 0, 48% 60%, 100% 100%);
+  background: linear-gradient(270deg, #ecbdc3, #f4d0d4);
 }
 
-/* ── CHOQUE ── */
-.choque-section {
-  background: #161616;
-  padding: 3.5rem 1.5rem;
+.env-flap {
+  filter: drop-shadow(0 3px 3px rgba(70, 20, 35, 0.3));
 }
-.choque-cols {
-  display: -webkit-box;
-  display: -webkit-flex;
+
+.flap-inner,
+.flap-seal {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 0;
+}
+
+.flap-inner {
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  background: linear-gradient(#f2c6cb, #e5a9b1);
+}
+.flap-inner.open {
+  background: linear-gradient(#cf8c98, #b4677a);
+}
+
+.flap-seal {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.seal {
+  position: absolute;
+  left: 50%;
+  bottom: -9%;
+  width: calc(var(--ew) * 0.16);
+  height: calc(var(--ew) * 0.16);
+  transform: translateX(-50%);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: rgba(255, 214, 222, 0.85);
+  background: radial-gradient(circle at 35% 30%, #d9576d, #8e1f36 72%);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.35), inset 0 0 0 3px rgba(255, 255, 255, 0.08);
+}
+.seal svg {
+  width: 48%;
+  height: 48%;
+}
+
+/* ---------------- carta ---------------- */
+
+.letter {
+  z-index: 3;
+  perspective: 2200px;
+  transform-origin: 50% 50%;
+}
+
+.letter-shadow {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  border-radius: 4px;
+  /* mismo tono del papel: tapa la rendija de 1px entre paneles */
+  background: #f8efe3;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), 0 4px 14px rgba(0, 0, 0, 0.3);
+}
+
+.sheet {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+}
+
+.panel {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: calc(100% / 3);
+  transform-style: preserve-3d;
+}
+.p-top { top: 0; transform-origin: 50% 100%; }
+.p-mid { top: calc(100% / 3); }
+.p-bot { top: calc(200% / 3); transform-origin: 50% 0; }
+
+.face {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  background: #fbf5ec;
+}
+.face.back {
+  transform: rotateX(180deg);
+  background: linear-gradient(#f6eee2, #efe4d5);
+}
+.p-top .face { border-radius: 4px 4px 0 0; }
+.p-bot .face { border-radius: 0 0 4px 4px; }
+
+/* marca suave del pliegue */
+.p-mid .front::before,
+.p-bot .front::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 6px;
+  z-index: 2;
+  background: linear-gradient(rgba(110, 70, 50, 0.06), rgba(110, 70, 50, 0));
+}
+
+.shade {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  opacity: 0;
+  pointer-events: none;
+  background: #2a1818;
+}
+
+.back-label {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-family: 'Great Vibes', 'Snell Roundhand', 'Apple Chancery', cursive;
+  font-size: calc(var(--w) * 0.11);
+  color: var(--accent);
+}
+
+/* El texto completo; cada panel muestra su tercio. */
+.content {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 300%;
+  padding: 9% 9% 8%;
   display: flex;
-  -webkit-box-orient: vertical;
-  -webkit-box-direction: normal;
-  -webkit-flex-direction: column;
   flex-direction: column;
-  gap: 3px;
-  margin-top: 2rem;
+  color: var(--ink);
+  background: linear-gradient(#fffaf3, #f7eee1);
+  font-family: 'Lora', Georgia, 'Times New Roman', serif;
+  font-size: var(--fs);
+  line-height: 1.6;
 }
-.choque-col { padding: 1.8rem 1.5rem; }
-.choque-col.lienzo { background: var(--paper); }
-.choque-col.calle {
-  background-color: var(--brick);
-  background-image: -webkit-repeating-linear-gradient(
-    90deg, transparent, transparent 16px, rgba(0,0,0,0.22) 16px, rgba(0,0,0,0.22) 19px
-  );
-  background-image: repeating-linear-gradient(
-    180deg, transparent, transparent 16px, rgba(0,0,0,0.22) 16px, rgba(0,0,0,0.22) 19px
-  );
-}
-.choque-zone-label {
-  font-size: 0.62rem;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  margin-bottom: 1.2rem;
-}
-.choque-col.lienzo .choque-zone-label { color: var(--gris); }
-.choque-col.calle .choque-zone-label  { color: rgba(245,242,235,0.65); }
-.demo-lienzo {
-  font-family: 'Playfair Display', serif;
-  font-size: 1.05rem;
-  font-style: italic;
-  line-height: 1.7;
-  color: #222;
-}
-.demo-calle {
-  font-family: 'Permanent Marker', cursive;
-  font-size: 2rem;
-  color: var(--blanco);
-  line-height: 1.2;
-  text-shadow: 3px 3px 0 rgba(0,0,0,0.55), -1px -1px 0 rgba(0,0,0,0.4);
-}
-.choque-desc {
-  font-size: 0.85rem;
-  line-height: 1.75;
-  margin-top: 1.2rem;
-}
-.choque-col.lienzo .choque-desc { color: #444; }
-.choque-col.calle .choque-desc  { color: rgba(245,242,235,0.85); }
+.p-top .content { top: 0; }
+.p-mid .content { top: -100%; }
+.p-bot .content { top: -200%; }
 
-/* ── FOOTER ── */
-footer {
-  background: #090909;
-  /* Padding inferior respeta el home indicator del iPhone */
-  padding: 3.5rem 1.5rem calc(3.5rem + var(--safe-bottom));
-  text-align: center;
-  border-top: 1px solid rgba(245,242,235,0.06);
+.content .title {
+  margin: 0 0 0.5em;
+  font-family: 'Great Vibes', 'Snell Roundhand', 'Apple Chancery', cursive;
+  font-weight: normal;
+  font-size: calc(var(--fs) * 2.4);
+  line-height: 1.15;
+  color: var(--accent);
 }
-.footer-tag {
-  font-family: 'Permanent Marker', cursive;
-  font-size: 1.4rem;
-  color: rgba(245,242,235,0.12);
-  margin-bottom: 1rem;
+
+.content p {
+  margin: 0 0 0.85em;
+  text-wrap: pretty;
 }
-.footer-copy {
-  font-size: 0.7rem;
-  color: rgba(245,242,235,0.35);
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  line-height: 2.2;
+
+.content .signature {
+  margin: auto 0 0;
+  padding-top: 0.4em;
+  text-align: right;
+  font-family: 'Great Vibes', 'Snell Roundhand', 'Apple Chancery', cursive;
+  font-size: calc(var(--fs) * 2);
+  line-height: 1.2;
+  word-spacing: 0.18em; /* la cursiva pega las palabras */
+  color: var(--accent);
 }
-.footer-frase {
-  margin-top: 1.5rem;
-  font-family: 'Playfair Display', serif;
-  font-style: italic;
-  font-size: 0.88rem;
-  color: rgba(245,242,235,0.5);
+
+.measure-box {
+  position: absolute;
+  left: -10000px;
+  top: 0;
+  visibility: hidden;
+  pointer-events: none;
 }
+.measure-box .content {
+  top: 0;
+  height: 100%;
+}
+
+/* ---------------- pista ---------------- */
+
+#hint {
+  position: fixed;
+  left: 50%;
+  bottom: max(14px, env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  color: rgba(255, 230, 236, 0.4);
+  font: 12px/1.5 -apple-system, system-ui, sans-serif;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.8s ease;
+}
+#hint.show { opacity: 1; }
 </style>
 </head>
 <body>
-
-<!-- NAV -->
-<nav>
-  <div class="nav-logo">juco</div>
-  <div class="nav-title">Mural · Análisis</div>
-</nav>
-
-<!-- HERO -->
-<section class="hero">
-  <div class="hero-eyebrow">Arte Urbano · Bogotá · Memoria Viva</div>
-  <h1 class="hero-title">
-    Jaime<br>Garzón<br>
-    <span class="hl">y el Derecho<br>a la Diferencia</span>
-  </h1>
-  <p class="hero-desc">
-    Un muro convertido en plaza, un nombre en ley y una sonrisa en <strong>memoria perpetua</strong>.
-  </p>
-  <div class="scroll-cue"><span>Explorar</span></div>
-</section>
-
-<!-- DIVIDER -->
-<div class="wall-divider">
-  <span>juco ™ · plazoleta jaime garzón · bogotá</span>
-</div>
-
-<!-- BRICK / CONTEXTO -->
-<section class="brick-zone" id="contexto">
-  <div class="plazoleta-title reveal">PLAZOLETA<br>JAIME GARZÓN</div>
-  <div class="plazoleta-sub reveal delay-1">El arte urbano como renombramiento del territorio</div>
-  <div class="contexto-card reveal delay-2">
-    <div class="eyebrow">01 — Contexto y Soporte</div>
-    <h2 class="section-title">La apropiación<br>del espacio público</h2>
-    <div class="sep"></div>
-    <div class="body-text">
-      <p>Jaime Garzón fue abogado, pedagogo, humorista y mediador de paz colombiano, asesinado el <strong>13 de agosto de 1999</strong>. Su figura encarna el pensamiento crítico, la sátira política y la defensa inclaudicable de los derechos humanos.</p>
-      <p>El mural está ejecutado sobre un muro dividido en dos zonas: la mitad superior, <strong>superficie lisa blanca</strong> que actúa como lienzo; la mitad inferior, <strong>ladrillo rojo a la vista</strong>. Esta arquitectura del soporte no es accidental.</p>
-      <p>Más allá de ser pintura, la obra <strong>bautiza el lugar</strong>. En el zócalo, un grafiti en letras de bloque declara el espacio como la "Plazoleta Jaime Garzón", demostrando cómo el arte urbano sirve para que la comunidad renombre y reclame sus propios espacios.</p>
-    </div>
-  </div>
-</section>
-
-<!-- ELEMENTOS VISUALES -->
-<section class="elementos-section" id="elementos">
-  <div class="elementos-header">
-    <div class="eyebrow reveal">02 — Elementos Visuales</div>
-    <h2 class="section-title reveal delay-1">El retrato<br>y la palabra</h2>
-    <div class="sep reveal delay-2"></div>
-    <p class="body-text reveal delay-2" style="max-width:320px;">Tres registros visuales distintos conviven en el mural. Su coexistencia es la obra misma.</p>
-  </div>
-  <div class="cards-stack">
-    <div class="el-card card-a reveal" data-ltr="A">
-      <div class="card-tag">Elemento A · Retrato superior izquierdo</div>
-      <div class="card-title">El Retrato en B&amp;N — La Memoria Viva</div>
-      <p class="card-body">Sobre el fondo blanco, el rostro de Garzón aparece en trazos sueltos que simulan carboncillo o stencil. Su característica sonrisa torcida y sus icónicas gafas redondas quedan capturadas con una economía de medios que amplifica la emoción.</p>
-      <p class="card-sig">La ausencia de color le otorga presencia espectral: la de alguien que ya no está físicamente, pero cuya idea permanece intacta.</p>
-    </div>
-    <div class="el-card card-b reveal delay-1" data-ltr="B">
-      <div class="card-tag">Elemento B · Centro del lienzo blanco</div>
-      <div class="card-title">La Consigna Poética — La Traducción de la Vida</div>
-      <p class="card-body">En letras negras que imitan escritura cursiva fluida, se despliega la frase popularizada por Garzón: su traducción del Artículo 11 de la Constitución de 1991, adaptada tal como la interpretaron las comunidades Wayúu y Guambiana.</p>
-      <p class="card-sig">La palabra "DIFERENTE" rompe la cursiva: mayúsculas, tamaño mayor, trazo firme. El grito dentro del susurro.</p>
-    </div>
-    <div class="el-card card-c reveal delay-2" data-ltr="C">
-      <div class="card-tag">Elemento C · Zócalo de ladrillo</div>
-      <div class="card-title">Tipografía Urbana — La Voz de las Calles</div>
-      <p class="card-body">En la base de ladrillo, "JAIME" y "PLAZOLETA GARZÓN" aparecen en letras de bloque Wildstyle, rellenas de blanco con gruesos contornos negros y sombras que las hacen emerger del muro.</p>
-      <p class="card-sig">El choque con la caligrafía de arriba une el legado histórico de Garzón con la voz de la protesta contemporánea.</p>
-    </div>
-  </div>
-</section>
-
-<!-- QUOTE -->
-<section class="quote-section" id="consigna">
-  <blockquote>
-    <p class="quote-text reveal">
-      &#8220;Nadie podrá llevar por encima de su corazón a nadie ni hacerle mal en su persona, aunque piense y diga <span class="diferente">DIFERENTE</span>&#8221;
-    </p>
-    <div class="sep-brick reveal delay-1"></div>
-    <p class="quote-attr reveal delay-2">
-      Jaime Garzón · Traducción del Artículo 11<br>
-      Constitución Política de Colombia, 1991<br>
-      Interpretación Wayúu y Guambiana
-    </p>
-  </blockquote>
-</section>
-
-<!-- ESTADÍSTICAS -->
-<section class="stats-section">
-  <div class="eyebrow reveal">03 — Contexto Histórico</div>
-  <h2 class="section-title reveal delay-1">Una vida,<br>una ley, un legado</h2>
-  <div class="sep reveal delay-2"></div>
-  <p class="body-text reveal delay-2">Garzón no solo comunicó el derecho —lo tradujo al idioma de los que más lo necesitaban.</p>
-  <div class="stats-grid">
-    <div class="stat-box reveal delay-1">
-      <span class="stat-num">1999</span>
-      <span class="stat-label">Año de su<br>asesinato</span>
-    </div>
-    <div class="stat-box reveal delay-2">
-      <span class="stat-num">1991</span>
-      <span class="stat-label">Constitución<br>que tradujo</span>
-    </div>
-    <div class="stat-box reveal delay-3">
-      <span class="stat-num">Art.11</span>
-      <span class="stat-label">Derecho a<br>la vida</span>
-    </div>
-    <div class="stat-box reveal delay-4">
-      <span class="stat-num">&#8734;</span>
-      <span class="stat-label">Memorias<br>vivas</span>
-    </div>
-  </div>
-</section>
-
-<!-- CHOQUE DE ESTILOS -->
-<section class="choque-section" id="choque">
-  <div class="eyebrow reveal">04 — El Choque de Lenguajes</div>
-  <h2 class="section-title reveal delay-1">Arriba el recuerdo.<br>Abajo la calle.</h2>
-  <div class="sep reveal delay-2"></div>
-  <p class="body-text reveal delay-2">En la brecha entre el lienzo blanco y el ladrillo rojo se aloja toda la complejidad de Garzón: intelectual de barrio, abogado callejero, humorista solemne.</p>
-  <div class="choque-cols">
-    <div class="choque-col lienzo reveal-left">
-      <div class="choque-zone-label">&#8593; Zona superior · Muro liso · Lienzo</div>
-      <div class="demo-lienzo">&#8220;Nadie podrá llevar por encima de su corazón a nadie ni hacerle mal en su persona…&#8221;</div>
-      <p class="choque-desc">Caligrafía cursiva fluida. Retrato en carboncillo. El lenguaje de las instituciones traducido al corazón.</p>
-    </div>
-    <div class="choque-col calle reveal-right delay-1">
-      <div class="choque-zone-label">&#8595; Zona inferior · Ladrillo · Calle</div>
-      <div class="demo-calle">JAIME<br>PLAZOLETA<br>GARZÓN</div>
-      <p class="choque-desc">Letras de bloque Wildstyle. El lenguaje de la protesta y la apropiación territorial.</p>
-    </div>
-  </div>
-</section>
-
-<!-- FOOTER -->
-<footer>
-  <div class="footer-tag">juco</div>
-  <div class="footer-copy">
-    Arte Urbano Colombiano · Análisis de Mural<br>
-    Memoria · Tolerancia · Espacio Público
-  </div>
-  <div style="margin-top:2rem;">
-    <span style="font-size:0.68rem; letter-spacing:0.18em; text-transform:uppercase; color:rgba(245,242,235,0.4); display:block; margin-bottom:0.8rem;">Realizado por</span>
-    <p style="font-size:0.85rem; color:rgba(245,242,235,0.7); line-height:2;">
-      Anuar Sierra Royero<br>
-      Dalan Roa Polo<br>
-      Sebastián Gutiérrez Mieles<br>
-      Jesús Mieles<br>
-      Carlos Bueno
-    </p>
-  </div>
-  <p class="footer-frase">&#8220;El arte que no incomoda, decora.&#8221;</p>
-</footer>
+<div id="stage"></div>
+<div id="hint">Doble toque para repetir</div>
 
 <script>
-// ── IntersectionObserver con fallback para iOS Safari 12 ──
-(function () {
-  // rootMargin en px (no %) — iOS Safari falla con valores en %
-  var options = { threshold: 0.12, rootMargin: '0px 0px -40px 0px' };
+/* ============================================================
+   carta.js — EL TEXTO DE LA CARTA. Es el único archivo que hay
+   que editar para personalizarla.
 
-  if (!('IntersectionObserver' in window)) {
-    // Fallback para Safari muy antiguo: mostrar todo de golpe
-    var els = document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .stat-box');
-    for (var i = 0; i < els.length; i++) { els[i].classList.add('visible'); }
-    return;
+   - Una línea en blanco separa párrafos.
+   - Un salto de línea simple se respeta tal cual.
+   - Si el texto es largo, la letra se achica sola para que entre.
+   ============================================================ */
+window.CARTA = {
+  // Se lee en el dorso de la carta cerrada, cuando sale del sobre.
+  to: 'Caminos paralelos',
+
+  title: 'Caminos paralelos',
+
+  body: `¿Te has detenido alguna vez a contar los pasos que nos han traído hasta aquí, desde aquel instante en que el destino dispuso que nuestros senderos comenzaran a correr tan cerca? ¿Has pensado en la hondura de cada huella que hemos dejado atrás? Y aún más: en aquellas sobre las que hemos vuelto a pisar para reconocernos en la distancia, y en las otras, las que el silencio —o nosotros mismos— nos empeñamos en borrar.
+
+Somos, por ahora, dos caminos paralelos que avanzan casi al roce, escuchándose mutuamente sin llegar a fundirse en uno solo. Ignoro si más adelante aún quede terreno por donde sostener este andar compartido a medias; ignoro si en algún recodo nos aguarda un desvío silencioso trazado aparte para cada uno, o si, en cambio, la misma tierra acabará por unir nuestros pasos.
+
+Y aun así, sin certezas sobre el trazo ni sobre el desenlace de esta ruta incierta, me complacería seguir yendo y viniendo entre el eco de tus huellas y el borde de las mías, habitando la cercanía de este sendero paralelo solo para descubrir hasta dónde es capaz de llevarnos esta escaramuza.`,
+
+  signature: 'De Anuar',
+};
+</script>
+<script>
+/* ============================================================
+   pointflowers.js — ramo "point-lines" en WebGL crudo.
+
+   Técnica (estudiada de Aprender/ulip-point-lines-main):
+   - Cada pétalo es una SUPERFICIE PARAMÉTRICA pos(u, v):
+       u = 0 base → 1 punta, v = -1 borde → +1 borde.
+     El perfil se integra con un ángulo phi(u) que se abre de a poco
+     (cuenco), y encima se suman curvatura transversal, volados y quilla.
+   - Se siembran miles de PUNTOS sobre la superficie. Cada punto lleva
+     su color ya iluminado: color base * dot(normal, LUZ).
+   - "PELITOS": líneas cortas que salen de los bordes; la punta se mueve
+     en el shader y da el halo difuso/brillante.
+   - "CONEXIONES": líneas tenues entre puntos lejanos, detrás del ramo.
+   - El shader abre todo desde un capullo (uBloom) y lo mece con viento.
+
+   Expone window.Bouquet = { build(container), update(t) }, la misma
+   interfaz que el ramo SVG, así main.js no cambia.
+   ============================================================ */
+(function () {
+  'use strict';
+
+  /* ---------------- matemática ---------------- */
+  const TAU = Math.PI * 2;
+  let _s = 1;
+  const seedRng = (s) => { _s = s >>> 0; };
+  const rand = () => (_s = (Math.imul(_s, 1664525) + 1013904223) >>> 0) / 4294967296;
+  const rnd = (a, b) => a + rand() * (b - a);
+  const clamp = (x, a = 0, b = 1) => (x < a ? a : x > b ? b : x);
+  const smooth = (a, b, x) => { x = clamp((x - a) / (b - a)); return x * x * (3 - 2 * x); };
+  const mix3 = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
+  const norm = (v) => { const l = Math.hypot(v[0], v[1], v[2]) || 1; return [v[0] / l, v[1] / l, v[2] / l]; };
+  const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+  const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+  const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+  const LIGHT = norm([-0.35, 0.55, 0.78]);
+  const lit = (c, k) => [Math.min(1, c[0] * k), Math.min(1, c[1] * k), Math.min(1, c[2] * k)];
+
+  /* ---------------- buffers ----------------
+     Cada vértice: pos(3) color(3) vec(3) seed(1) flag(1) = 11 floats.
+     vec = dirección del pelito; flag = 1 en la punta del pelito. */
+  let PTS, HAIR, CONN, GLOW, samples;
+  let DENSITY = 1;
+  const put = (arr, p, c, v, seed, flag) =>
+    arr.push(p[0], p[1], p[2], c[0], c[1], c[2], v[0], v[1], v[2], seed, flag);
+  const ZERO = [0, 0, 0];
+  const n_ = (x) => Math.max(1, (x * DENSITY) | 0);
+
+  // Sistema de coordenadas local: Z = eje de la flor.
+  function frame(center, axis) {
+    const Z = norm(axis);
+    let X = cross([0, 1, 0], Z);
+    if (Math.hypot(X[0], X[1], X[2]) < 1e-3) X = [1, 0, 0];
+    X = norm(X);
+    const Y = cross(Z, X);
+    return {
+      pt: (p) => [0, 1, 2].map((q) => center[q] + X[q] * p[0] + Y[q] * p[1] + Z[q] * p[2]),
+      dir: (p) => [0, 1, 2].map((q) => X[q] * p[0] + Y[q] * p[1] + Z[q] * p[2]),
+    };
   }
 
-  var observer = new IntersectionObserver(function (entries) {
-    entries.forEach(function (entry) {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('visible');
-      }
-    });
-  }, options);
+  /* ---------------- superficies ---------------- */
 
-  var targets = document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .stat-box');
-  targets.forEach(function (el) { observer.observe(el); });
-})();
-
-// ── Scroll suave sin CSS (compatible con Safari antiguo) ──
-document.querySelectorAll('a[href^="#"]').forEach(function (anchor) {
-  anchor.addEventListener('click', function (e) {
-    var target = document.querySelector(anchor.getAttribute('href'));
-    if (!target) return;
-    e.preventDefault();
-    var top = target.getBoundingClientRect().top + window.pageYOffset - 60;
-    // Usamos scrollTo con behavior solo si el browser lo soporta
-    if ('scrollBehavior' in document.documentElement.style) {
-      window.scrollTo({ top: top, behavior: 'smooth' });
-    } else {
-      window.scrollTo(0, top);
+  // Pétalo genérico (lirio, rosa, hoja). phi(u) = phi0 + a1 u + a2 u³.
+  function petalSurface(o) {
+    const N = 130;
+    const R = new Float32Array(N + 1), Zt = new Float32Array(N + 1), PH = new Float32Array(N + 1);
+    let r = (o.r0 ?? 0.03) * o.L, z = 0;
+    for (let i = 0; i <= N; i++) {
+      const u = i / N;
+      const ph = o.phi0 + o.a1 * u + o.a2 * u * u * u;
+      R[i] = r; Zt[i] = z; PH[i] = ph;
+      r += (Math.sin(ph) * o.L) / N;
+      z += (Math.cos(ph) * o.L) / N;
     }
-  });
-});
-</script>
+    const p1 = o.wp1 ?? 0.78, p2 = o.wp2 ?? 0.72;
+    const width = (u) => o.W * Math.pow(Math.sin(Math.PI * Math.pow(clamp(u), p1)), p2);
+    const off = (u, v, w) => w * (-o.k * v * v
+      + o.ruf * Math.sin(u * o.fr + o.ph + v * 1.3) * v * v * smooth(0.15, 0.6, u)
+      + o.ruf * 0.45 * Math.sin(u * o.fr * 2.2 + o.ph * 2 - v * 2.0) * Math.abs(v) * v * v * u
+      - (o.keel ?? 0.1) * Math.exp(-(v * v) / 0.02));
+    return makeSurface(o, N, R, Zt, PH, width, off);
+  }
 
+  // Tépalo de tulipán: copa que se cierra (cup) y labio que se abre (lip).
+  function tulipSurface(o) {
+    const N = 140;
+    const R = new Float32Array(N + 1), Zt = new Float32Array(N + 1), PH = new Float32Array(N + 1);
+    let r = 0.04 * o.L, z = 0;
+    for (let i = 0; i <= N; i++) {
+      const u = i / N;
+      const ph = o.phi0 - o.cup * Math.sin(Math.PI * Math.pow(u, 0.74)) + o.lip * Math.pow(u, 3.0);
+      R[i] = r; Zt[i] = z; PH[i] = ph;
+      r += (Math.sin(ph) * o.L) / N;
+      z += (Math.cos(ph) * o.L) / N;
+    }
+    const width = (u) => o.W * Math.pow(Math.sin(Math.PI * Math.pow(clamp(u), 0.68)), 0.56);
+    const off = (u, v, w) => w * (-o.k * (1.0 - 0.3 * u) * v * v
+      + o.ruf * Math.sin(u * o.fr + o.ph + v * 1.6) * v * v * smooth(0.45, 0.95, u)
+      - 0.075 * Math.exp(-(v * v) / 0.025) * Math.sin(Math.PI * u));
+    return makeSurface(o, N, R, Zt, PH, width, off);
+  }
+
+  function makeSurface(o, N, R, Zt, PH, width, off) {
+    const ca = Math.cos(o.az), sa = Math.sin(o.az);
+    function pos(u, v) {
+      const uc = clamp(u), f = uc * N, i = Math.min(N - 1, f | 0), t = f - i;
+      const rr = R[i] + (R[i + 1] - R[i]) * t;
+      const zz = Zt[i] + (Zt[i + 1] - Zt[i]) * t;
+      const ph = PH[i] + (PH[i + 1] - PH[i]) * t;
+      const w = width(uc);
+      const nr = -Math.cos(ph), nz = Math.sin(ph);
+      const tw = o.tw * uc, ct = Math.cos(tw), st = Math.sin(tw);
+      const of = off(uc, v, w);
+      const sv = v * w;
+      const side = sv * ct - of * st, nAmt = sv * st + of * ct;
+      const rad = rr + nr * nAmt, zl = zz + nz * nAmt, tang = side + o.bend * uc * uc * o.L;
+      return [ca * rad - sa * tang, sa * rad + ca * tang, zl];
+    }
+    function inner(u) {
+      const ph = PH[Math.round(clamp(u) * N)];
+      return [-Math.cos(ph) * ca, -Math.cos(ph) * sa, Math.sin(ph)];
+    }
+    return { pos, width, inner };
+  }
+
+  // Punto de la superficie en el mundo + normal mirando a la cámara.
+  function surfPoint(S, fr, u, v) {
+    const P = S.pos(u, v), e = 0.004;
+    let nl = norm(cross(sub(S.pos(u + e, v), P), sub(S.pos(u, v + e), P)));
+    if (dot(nl, S.inner(u)) < 0) nl = [-nl[0], -nl[1], -nl[2]];
+    let n = fr.dir(nl);
+    const front = n[2] > 0;
+    if (!front) n = [-n[0], -n[1], -n[2]];
+    return { W: fr.pt(P), n, front, diff: Math.max(0, dot(n, LIGHT)) };
+  }
+
+  // Pelitos en los bordes del pétalo.
+  function edgeHairs(S, fr, L, count, base, tip, opt = {}) {
+    for (let i = 0; i < count; i++) {
+      let u, v;
+      if (opt.rim) {
+        u = 0.25 + 0.75 * Math.pow(rand(), 0.75); v = rnd(-1, 1);
+        if (u < 0.82 && Math.abs(v) < 0.85) continue;
+      } else {
+        u = 0.06 + 0.94 * Math.pow(rand(), 0.8); v = rand() < 0.5 ? -1 : 1;
+      }
+      const P = S.pos(u, v);
+      const Q = S.pos(Math.min(1.02, u + (opt.rim ? 0.03 : 0.03 * rnd(-1, 2))), v * (opt.vMul || 1.3));
+      let d = norm(sub(Q, P));
+      d = norm([d[0] + rnd(-0.42, 0.42), d[1] + rnd(-0.42, 0.42), d[2] + rnd(-0.42, 0.42)]);
+      const len = L * rnd(opt.lo || 0.025, opt.hi || 0.07) * (rand() < 0.08 ? 2.1 : 1);
+      const W = fr.pt(P), V = fr.dir(d).map((x) => x * len), seed = rand();
+      put(HAIR, W, base, V, seed, 0);
+      put(HAIR, W, tip, V, seed, 1);
+    }
+  }
+
+  /* ---------------- tallos y hojas ---------------- */
+
+  function addStem(a, ctrl, b, rad, nPts) {
+    for (let i = 0, n = n_(nPts); i < n; i++) {
+      const t = rand(), m = 1 - t, th = rnd(0, TAU);
+      const c = [0, 1, 2].map((q) => m * m * a[q] + 2 * m * t * ctrl[q] + t * t * b[q]);
+      const p = [c[0] + Math.cos(th) * rad, c[1], c[2] + Math.sin(th) * rad];
+      if (p[1] < -0.62) continue; // dentro del envoltorio no se ven
+      const diff = Math.max(0, Math.cos(th) * LIGHT[0] + Math.abs(Math.sin(th)) * LIGHT[2]);
+      const col = mix3([0.14, 0.3, 0.11], [0.28, 0.5, 0.18], 0.25 + 0.75 * diff);
+      put(PTS, p, lit(col, rnd(0.82, 1.15)), ZERO, rand(), 0);
+      if (i % 45 === 0) samples.push(p);
+    }
+  }
+
+  function addLeaf(origin, axis, az, L, wRatio = 0.2, nPts = 4800) {
+    const fr = frame(origin, axis);
+    const o = {
+      L, W: L * wRatio, az, phi0: rnd(0.85, 1.25), a1: rnd(0.25, 0.65), a2: rnd(0, 0.45),
+      tw: rnd(-0.5, 0.5), bend: rnd(-0.12, 0.12), k: 0.45, ruf: 0.06, fr: 9, ph: rnd(0, TAU),
+    };
+    const S = petalSurface(o);
+    const dC = [0.1, 0.26, 0.08], lC = [0.32, 0.52, 0.18];
+    for (let i = 0, n = n_(nPts); i < n; i++) {
+      const u = Math.pow(rand(), 0.85), v = rnd(-1, 1);
+      const s = surfPoint(S, fr, u, v);
+      let c = mix3(dC, lC, 0.25 + 0.55 * rand() * u);
+      if (Math.abs(v) < 0.07) c = mix3(c, lC, 0.6); // nervadura
+      const sh = (0.36 + 0.78 * s.diff) * (0.55 + 0.45 * smooth(0, 0.3, u)) * (0.85 + 0.3 * rand());
+      put(PTS, s.W, lit(c, sh), ZERO, rand(), 0);
+      if (i % 18 === 0) samples.push(s.W);
+    }
+    edgeHairs(S, fr, L, n_(140), [0.45, 0.62, 0.32], [0.72, 0.84, 0.56], { lo: 0.02, hi: 0.048 });
+  }
+
+  /* ---------------- LIRIO (stargazer rosado) ---------------- */
+
+  // Lirio oriental blanco: franja frambuesa por el centro de cada pétalo,
+  // garganta verde lima y unas pocas pintitas cerca de la base.
+  const LILY = {
+    white: [1.0, 0.97, 0.96], blush: [1.0, 0.8, 0.87], stripe: [0.9, 0.3, 0.52],
+    throat: [0.76, 0.88, 0.4], spot: [0.74, 0.14, 0.36],
+    back: [0.97, 0.88, 0.9], backGreen: [0.7, 0.8, 0.5],
+  };
+
+  function addLilyPetal(fr, o, nPts, nHair) {
+    const S = petalSurface(o);
+    const spots = [];
+    for (let i = 0; i < 34; i++) {
+      spots.push([0.12 + 0.38 * Math.pow(rand(), 1.3), rnd(-0.6, 0.6), rnd(0.004, 0.009) * o.L]);
+    }
+    for (let i = 0; i < nPts; i++) {
+      const u = Math.pow(rand(), 0.85), v = rnd(-1, 1), av = Math.abs(v);
+      const s = surfPoint(S, fr, u, v);
+      let c;
+      if (s.front) {
+        c = mix3(LILY.white, LILY.blush, smooth(0.6, 1.0, av) * 0.35);
+        const band = (1 - smooth(0.04, 0.4, av)) * smooth(0.1, 0.32, u) * (1 - 0.65 * smooth(0.7, 1, u));
+        c = mix3(c, LILY.stripe, band * 0.88);
+        c = mix3(c, LILY.throat, (1 - smooth(0.06, 0.26, u)) * 0.85);
+        const w = S.width(u);
+        for (const sp of spots) {
+          const du = (u - sp[0]) * o.L, dv = (v - sp[1]) * w;
+          if (du * du * 0.5 + dv * dv < sp[2] * sp[2]) { c = mix3(c, LILY.spot, 0.85); break; }
+        }
+      } else {
+        c = mix3(LILY.back, LILY.backGreen, (1 - smooth(0, 0.4, u)) * 0.6);
+        c = mix3(c, LILY.stripe, (1 - smooth(0.02, 0.25, av)) * smooth(0.2, 0.5, u) * 0.3);
+      }
+      let sh = (0.4 + 0.72 * s.diff) * (0.58 + 0.42 * smooth(0, 0.3, u)) * (0.86 + 0.24 * rand());
+      if (rand() < 0.04) sh *= 1.35; // destellos
+      put(PTS, s.W, lit(c, sh), ZERO, rand(), 0);
+      if (i % 15 === 0) samples.push(s.W);
+    }
+    edgeHairs(S, fr, o.L, nHair, [1, 0.9, 0.93], [1, 0.98, 0.98], { lo: 0.022, hi: 0.06 });
+  }
+
+  function addLily(center, axis, L, n = 8000) {
+    const fr = frame(center, axis), base = rnd(0, TAU);
+    for (let k = 0; k < 2; k++) {
+      for (let i = 0; i < 3; i++) {
+        const az = base + (i * TAU) / 3 + (k ? TAU / 6 : 0) + rnd(-0.12, 0.12);
+        // más curvados hacia atrás (a2 alto) y más lisos (ruf bajo)
+        addLilyPetal(fr, {
+          L: L * rnd(0.92, 1.06), W: L * (k ? rnd(0.22, 0.25) : rnd(0.17, 0.2)), az,
+          phi0: rnd(0.65, 0.85), a1: rnd(0.9, 1.2), a2: rnd(1.9, 2.8),
+          tw: rnd(-0.7, 0.7), bend: rnd(-0.14, 0.14), k: rnd(0.25, 0.38),
+          ruf: rnd(0.08, 0.16), fr: rnd(14, 22), ph: rnd(0, TAU),
+        }, n_(k ? n : n * 0.85), n_(420));
+      }
+    }
+    // 6 estambres con anteras + 1 pistilo
+    const sb = rnd(0, TAU);
+    for (let i = 0; i < 7; i++) {
+      const pist = i === 6;
+      const a = pist ? rnd(0, TAU) : sb + (i * TAU) / 6 + rnd(-0.25, 0.25);
+      const len = L * (pist ? 0.78 : rnd(0.55, 0.68)), spread = pist ? 0.12 : rnd(0.28, 0.42);
+      const ca = Math.cos(a), sa = Math.sin(a);
+      const at = (t) => [ca * spread * len * t * t, sa * spread * len * t * t, len * t * (1 - 0.15 * t)];
+      for (let k = 0, m = n_(420); k < m; k++) {
+        const t = rand(), p = at(t), j = 0.007 * L;
+        const c = pist ? [0.72, 0.8, 0.42] : mix3([0.8, 0.86, 0.36], [0.97, 0.8, 0.2], t);
+        put(PTS, fr.pt([p[0] + rnd(-j, j), p[1] + rnd(-j, j), p[2] + rnd(-j, j)]), lit(c, rnd(0.7, 1.15)), ZERO, rand(), 0);
+      }
+      const tip = at(1), t0 = at(0.96), ax = norm(sub(tip, t0));
+      const side = norm(cross(ax, [ca, sa, 0.3]));
+      for (let k = 0, m = n_(pist ? 140 : 340); k < m; k++) {
+        const s = rnd(-1, 1), th = rnd(0, TAU), rr = (pist ? 0.022 : 0.02) * L * Math.sqrt(1 - s * s);
+        const along = pist ? ax : side, o2 = cross(along, pist ? side : ax), hl = (pist ? 0.02 : 0.075) * L;
+        const p = [0, 1, 2].map((q) => tip[q] + along[q] * s * hl + (o2[q] * Math.cos(th) + (pist ? side[q] : ax[q]) * Math.sin(th)) * rr);
+        const c = pist ? [0.45, 0.5, 0.22] : mix3([0.55, 0.2, 0.05], [0.9, 0.5, 0.15], rand());
+        put(PTS, fr.pt(p), c, ZERO, rand(), 0);
+      }
+    }
+  }
+
+  function addLilyBud(center, axis, L) {
+    const fr = frame(center, axis);
+    for (let i = 0, n = n_(6000); i < n; i++) {
+      const s = rand(), th = rnd(0, TAU), rib = Math.cos(3 * th);
+      const rad = 0.17 * L * Math.pow(Math.sin(Math.PI * Math.pow(s, 0.72)), 0.8) * (1 + 0.1 * rib);
+      const p = fr.pt([rad * Math.cos(th), rad * Math.sin(th), s * L]);
+      let nn = fr.dir(norm([Math.cos(th), Math.sin(th), 0.25 - s * 0.5]));
+      if (nn[2] < 0) nn = nn.map((x) => -x);
+      let c = mix3([0.28, 0.46, 0.14], [0.95, 0.6, 0.72], smooth(0.1, 0.7, s));
+      if (rib < -0.75) c = mix3(c, [0.3, 0.4, 0.1], 0.5);
+      put(PTS, p, lit(c, (0.3 + 0.8 * Math.max(0, dot(nn, LIGHT))) * rnd(0.85, 1.15)), ZERO, rand(), 0);
+      if (i % 15 === 0) samples.push(p);
+      if (i % 24 === 0) {
+        const d = fr.dir(norm([Math.cos(th) + rnd(-0.4, 0.4), Math.sin(th) + rnd(-0.4, 0.4), rnd(-0.3, 0.5)]))
+          .map((x) => x * L * rnd(0.02, 0.05));
+        const seed = rand();
+        put(HAIR, p, [0.95, 0.82, 0.86], d, seed, 0);
+        put(HAIR, p, [1, 0.96, 0.96], d, seed, 1);
+      }
+    }
+  }
+
+  /* ---------------- ROSA (rosada, espiral áurea) ---------------- */
+
+  const ROSE_PAL = {
+    blush: { heart: [0.76, 0.16, 0.3], mid: [0.96, 0.56, 0.66], rim: [1.0, 0.88, 0.9], dark: [0.46, 0.06, 0.16] },
+    pink: { heart: [0.8, 0.12, 0.36], mid: [0.98, 0.42, 0.62], rim: [1.0, 0.8, 0.88], dark: [0.5, 0.04, 0.2] },
+  };
+
+  function addRose(center, axis, L, variant = 'blush', nPetals = 20) {
+    const fr = frame(center, axis), pal = ROSE_PAL[variant];
+    const baseAz = rnd(0, TAU), golden = 2.3999632;
+
+    // cáliz + sépalos
+    for (let i = 0, n = n_(900); i < n; i++) {
+      const s = rand(), th = rnd(0, TAU);
+      const rad = (0.04 + 0.11 * Math.sin(Math.PI * Math.pow(s, 0.7))) * L;
+      put(PTS, fr.pt([rad * Math.cos(th), rad * Math.sin(th), (s - 1) * 0.16 * L]),
+        mix3([0.14, 0.3, 0.1], [0.32, 0.52, 0.18], rand()), ZERO, rand(), 0);
+    }
+    for (let s = 0; s < 5; s++) {
+      addLeaf(fr.pt([0, 0, -0.02 * L]), fr.dir([0, 0, -1]), baseAz + (s * TAU) / 5, L * 0.46, 0.22, 650);
+    }
+
+    for (let idx = 0; idx < nPetals; idx++) {
+      const t = idx / (nPetals - 1); // 0 = corazón cerrado, 1 = pétalo exterior
+      const pL = L * (0.48 + 0.54 * Math.pow(t, 0.72));
+      const o = {
+        L: pL, W: pL * (0.64 + 0.28 * t), az: baseAz + idx * golden,
+        r0: 0.03 + 0.14 * t, wp1: 0.52, wp2: 0.48,
+        phi0: 0.18 + 0.92 * Math.pow(t, 1.15), a1: 0.25 + 0.45 * t, a2: -0.15 + 1.05 * Math.pow(t, 1.5),
+        tw: rnd(-0.22, 0.22), bend: rnd(-0.08, 0.08), k: 0.42 - 0.14 * t,
+        ruf: 0.06 + 0.08 * t, fr: rnd(9, 14), ph: rnd(0, TAU), keel: 0.02,
+      };
+      const S = petalSurface(o);
+      for (let i = 0, n = n_(2000 + 1600 * t); i < n; i++) {
+        const u = Math.pow(rand(), 0.85), v = rnd(-1, 1), av = Math.abs(v);
+        const s = surfPoint(S, fr, u, v);
+        let c = mix3(pal.heart, pal.mid, smooth(0.1, 0.72, u) * (0.45 + 0.55 * t));
+        c = mix3(c, pal.dark, (1 - t) * (1 - smooth(0.35, 0.95, u)) * 0.65);
+        const rim = Math.max(smooth(0.76, 1, u), smooth(0.78, 1, av) * 0.75);
+        c = mix3(c, pal.rim, rim * (0.45 + 0.45 * t));
+        let sh = (0.38 + 0.8 * s.diff) * (0.52 + 0.48 * smooth(0, 0.4, u)) * (0.86 + 0.28 * rand());
+        if (rim > 0.45 && rand() < 0.07) sh *= 1.45;
+        put(PTS, s.W, lit(c, sh), ZERO, rand(), 0);
+        if (i % 18 === 0) samples.push(s.W);
+      }
+      edgeHairs(S, fr, pL, n_(95 + 85 * t), pal.rim, [1, 0.92, 0.94], { rim: true, vMul: 1.15, lo: 0.025, hi: 0.065 });
+    }
+  }
+
+  /* ---------------- TULIPÁN (llamas + ojo oscuro) ---------------- */
+
+  const TUL = {
+    rose: { a: [0.84, 0.08, 0.28], b: [0.96, 0.35, 0.54], pale: [1.0, 0.88, 0.91], deep: [0.42, 0.01, 0.14] },
+    coral: { a: [0.88, 0.22, 0.2], b: [0.99, 0.5, 0.42], pale: [1.0, 0.9, 0.82], deep: [0.5, 0.06, 0.08] },
+  };
+  const INDIGO = [0.12, 0.03, 0.2], GOLD = [0.94, 0.78, 0.2];
+
+  function addTepal(fr, o, pal, nPts, nHair) {
+    const S = tulipSurface(o);
+    const flameSeed = rnd(0, 40);
+    for (let i = 0; i < nPts; i++) {
+      const u = Math.pow(rand(), 0.86), v = rnd(-1, 1), av = Math.abs(v);
+      const s = surfPoint(S, fr, u, v);
+      let c;
+      if (s.front) {
+        const flame = 0.5 + 0.5 * Math.sin(v * 17 + Math.sin(u * 8.5 + flameSeed) * 2.1);
+        const flameMask = smooth(0.25, 0.85, flame) * smooth(0.2, 0.9, u);
+        c = mix3(pal.a, pal.b, smooth(0.3, 0.86, av));
+        if (av < 0.14 && u > 0.25) c = mix3(c, pal.deep, 0.35 * (1 - av / 0.14));
+        c = mix3(c, pal.pale, Math.max(flameMask * 0.62, Math.max(smooth(0.82, 1, av), smooth(0.88, 1, u) * 0.55)));
+        const eye = 1 - smooth(0.1, 0.31, u);
+        const ring = smooth(0.16, 0.26, u) * (1 - smooth(0.26, 0.38, u));
+        c = mix3(c, INDIGO, eye * 0.92);
+        c = mix3(c, GOLD, ring * 0.78);
+      } else {
+        // por fuera: color vivo con llamas claras y base verdosa
+        const flame = 0.5 + 0.5 * Math.sin(v * 15 + Math.sin(u * 7 + flameSeed) * 2.0);
+        c = mix3(pal.a, pal.b, 0.35 + 0.5 * smooth(0.2, 0.9, u));
+        c = mix3(c, pal.pale, smooth(0.3, 0.9, flame) * smooth(0.3, 0.95, u) * 0.5 + smooth(0.85, 1, av) * 0.5);
+        c = mix3(c, [0.55, 0.68, 0.3], (1 - smooth(0, 0.25, u)) * 0.7);
+      }
+      let sh = (0.38 + 0.8 * s.diff) * (0.58 + 0.42 * smooth(0, 0.28, u)) * (0.84 + 0.3 * rand());
+      if (rand() < 0.04) sh *= 1.5;
+      put(PTS, s.W, lit(c, sh), ZERO, rand(), 0);
+      if (i % 14 === 0) samples.push(s.W);
+    }
+    edgeHairs(S, fr, o.L, nHair, [0.98, 0.82, 0.87], [1, 0.96, 0.96], { vMul: 1.28, lo: 0.024, hi: 0.072 });
+  }
+
+  function addTulip(center, axis, L, variant = 'rose', open = 0.12, n = 8000) {
+    const fr = frame(center, axis), base = rnd(0, TAU), pal = TUL[variant];
+    for (let k = 0; k < 2; k++) {
+      for (let i = 0; i < 3; i++) {
+        const inner = k === 1;
+        addTepal(fr, {
+          L: L * (inner ? rnd(0.92, 1) : rnd(0.95, 1.04)),
+          W: L * (inner ? rnd(0.28, 0.33) : rnd(0.26, 0.31)),
+          az: base + (i * TAU) / 3 + (k ? TAU / 6 : 0) + rnd(-0.08, 0.08),
+          phi0: (inner ? 0.82 : 0.94) + open + rnd(-0.04, 0.04),
+          cup: (inner ? 0.48 : 0.56) - open * 0.45 + rnd(-0.04, 0.04),
+          lip: rnd(0.16, 0.32) + open * 0.35,
+          tw: rnd(-0.24, 0.24), bend: rnd(-0.06, 0.06),
+          k: inner ? rnd(0.3, 0.38) : rnd(0.34, 0.44),
+          ruf: rnd(0.06, 0.14), fr: rnd(12, 18), ph: rnd(0, TAU),
+        }, pal, n_(inner ? n : n * 0.88), n_(520));
+      }
+    }
+    // pistilo + 6 estambres oscuros con polen
+    for (let k = 0, m = n_(600); k < m; k++) {
+      const t = rand(), th = rnd(0, TAU);
+      const rad = (0.036 + 0.025 * smooth(0.68, 1, t)) * L * Math.sqrt(rand());
+      const c = mix3([0.52, 0.68, 0.28], [0.9, 0.94, 0.58], smooth(0.55, 1, t));
+      put(PTS, fr.pt([rad * Math.cos(th), rad * Math.sin(th), L * 0.48 * t]), lit(c, rnd(0.75, 1.15)), ZERO, rand(), 0);
+    }
+    const sb = rnd(0, TAU);
+    for (let i = 0; i < 6; i++) {
+      const a = sb + (i * TAU) / 6, len = L * rnd(0.46, 0.55), spread = rnd(0.16, 0.24);
+      const at = (t) => [Math.cos(a) * spread * len * Math.sin(t * 1.45), Math.sin(a) * spread * len * Math.sin(t * 1.45), len * t];
+      for (let k = 0, m = n_(300); k < m; k++) {
+        const t = rand() * 0.6, p = at(t), j = 0.01 * L;
+        put(PTS, fr.pt([p[0] + rnd(-j, j), p[1] + rnd(-j, j), p[2] + rnd(-j, j)]), mix3([0.24, 0.14, 0.3], [0.6, 0.5, 0.28], t), ZERO, rand(), 0);
+      }
+      for (let k = 0, m = n_(400); k < m; k++) {
+        const t = 0.56 + 0.44 * rand(), p = at(t), th = rnd(0, TAU);
+        const rad = 0.024 * L * Math.sin(Math.PI * ((t - 0.56) / 0.44));
+        put(PTS, fr.pt([p[0] + rad * Math.cos(th), p[1] + rad * Math.sin(th), p[2]]),
+          rand() < 0.42 ? [0.98, 0.84, 0.18] : [0.14, 0.06, 0.22], ZERO, rand(), 0);
+      }
+    }
+  }
+
+  /* ---------------- envoltorio y moño (también de puntos) ---------------- */
+
+  const APEX = [0, -2.6, -0.05];
+  const RIM_R = 1.1;
+  const rimY = (th) => -0.5 - 0.32 * Math.sin(th) + 0.05 * Math.sin(th * 6);
+
+  function conePoint(s, th, R, lift) {
+    const y = APEX[1] + s * (rimY(th) + lift - APEX[1]);
+    return [APEX[0] + s * R * Math.cos(th), y, APEX[2] + s * R * Math.sin(th) * 0.8];
+  }
+
+  function addWrap() {
+    // papel de seda rosado, apenas más grande, asoma por el borde
+    for (let i = 0, n = n_(22000); i < n; i++) {
+      const s = 0.8 + 0.2 * rand(), th = rnd(0, TAU);
+      const p = conePoint(s, th, RIM_R * 1.1, 0.14 * s);
+      const nn = norm([Math.cos(th), -0.3, Math.sin(th)]);
+      const d = Math.max(0, Math.abs(dot(nn, LIGHT)));
+      put(PTS, p, lit([0.98, 0.74, 0.82], (0.7 + 0.35 * d) * rnd(0.95, 1.04)), ZERO, rand(), 0);
+    }
+    // papel crema con pliegues
+    for (let i = 0, n = n_(80000); i < n; i++) {
+      // 3 de cada 4 puntos van a la cara que mira a la cámara: sin huecos
+      const s = Math.sqrt(rand()), th = rand() < 0.75 ? rnd(0, Math.PI) : rnd(Math.PI, TAU);
+      const p = conePoint(s, th, RIM_R, 0);
+      const nn = norm([Math.cos(th), -0.3, Math.sin(th)]);
+      const d = Math.abs(dot(nn, LIGHT));
+      const pleat = 0.5 + 0.5 * Math.cos(th * 7 + s * 1.5);
+      let c = mix3([0.9, 0.78, 0.72], [1.0, 0.95, 0.9], pleat * 0.7 + 0.2);
+      if (s > 0.97) c = mix3(c, [1, 0.98, 0.95], 0.6);
+      const sh = (0.66 + 0.42 * d) * (0.8 + 0.2 * s) * rnd(0.94, 1.04);
+      put(PTS, p, lit(c, sh), ZERO, rand(), 0);
+      if (i % 40 === 0) samples.push(p);
+      if (s > 0.96 && rand() < 0.05) {
+        const V = [rnd(-0.03, 0.03), rnd(0.01, 0.05), rnd(-0.02, 0.03)], seed = rand();
+        put(HAIR, p, [0.95, 0.9, 0.84], V, seed, 0);
+        put(HAIR, p, [1, 0.98, 0.95], V, seed, 1);
+      }
+    }
+  }
+
+  function addBow() {
+    const s0 = 0.36;
+    const tie = conePoint(s0, Math.PI / 2, RIM_R, 0);
+    const yT = tie[1];
+    const ribbon = [0.86, 0.22, 0.4], ribbonLite = [1, 0.62, 0.72];
+    // cinta alrededor del cono
+    for (let i = 0, n = n_(5000); i < n; i++) {
+      const th = rnd(0, TAU), s = s0 + rnd(-0.025, 0.025);
+      const p = conePoint(s, th, RIM_R * 1.03, 0);
+      p[1] = yT + (s - s0) * 3;
+      const d = Math.max(0, Math.sin(th));
+      put(PTS, p, lit(mix3(ribbon, ribbonLite, 0.3 * d), 0.5 + 0.6 * d), ZERO, rand(), 0);
+    }
+    const z0 = tie[2] + 0.04;
+    // dos lazos
+    for (const side of [-1, 1]) {
+      for (let i = 0, n = n_(3500); i < n; i++) {
+        const a = rnd(0, TAU), r = Math.sqrt(rand());
+        const lx = 0.17 * r * Math.cos(a), ly = 0.1 * r * Math.sin(a);
+        const rot = side * 0.25;
+        const x = side * 0.18 + lx * Math.cos(rot) - ly * Math.sin(rot);
+        const y = yT + 0.05 + lx * Math.sin(rot) + ly * Math.cos(rot);
+        const edge = smooth(0.6, 1, r);
+        const c = mix3(mix3(ribbon, [0.55, 0.08, 0.2], 1 - r), ribbonLite, edge * 0.6);
+        put(PTS, [x, y, z0 + 0.03 * (1 - r * r)], lit(c, rnd(0.85, 1.1)), ZERO, rand(), 0);
+      }
+      // cola
+      for (let i = 0, n = n_(1800); i < n; i++) {
+        const t = rand(), w = rnd(-1, 1) * 0.04 * (1 - 0.3 * t);
+        const x = side * (0.03 + 0.16 * t) + w, y = yT - 0.02 - 0.42 * t;
+        put(PTS, [x, y, z0 + 0.01], lit(mix3(ribbon, ribbonLite, Math.abs(w) * 8), rnd(0.75, 1.05)), ZERO, rand(), 0);
+      }
+    }
+    // nudo
+    for (let i = 0, n = n_(900); i < n; i++) {
+      const a = rnd(0, TAU), r = Math.sqrt(rand());
+      put(PTS, [0.05 * r * Math.cos(a), yT + 0.04 * r * Math.sin(a), z0 + 0.06], lit(ribbon, 0.7 + 0.3 * (1 - r)), ZERO, rand(), 0);
+    }
+  }
+
+  /* ---------------- decoración ---------------- */
+
+  // Gypsophila: ramita fina con decenas de florcitas blancas.
+  function addGyp(base, dir, L) {
+    const D = norm(dir);
+    const perp = norm([-D[1], D[0], 0.15]);
+    const at = (t, bend) => [0, 1, 2].map((q) => base[q] + D[q] * t * L + perp[q] * bend * t * t * L);
+    const bend = rnd(-0.25, 0.25);
+    for (let i = 0, n = n_(700); i < n; i++) {
+      put(PTS, at(rand(), bend), lit([0.42, 0.55, 0.36], rnd(0.7, 1.0)), ZERO, rand(), 0);
+    }
+    for (let f = 0, nf = 26; f < nf; f++) {
+      const t = 0.5 + 0.5 * rand();
+      const from = at(t, bend);
+      const to = [from[0] + rnd(-0.16, 0.16), from[1] + rnd(0.02, 0.16), from[2] + rnd(-0.05, 0.1)];
+      for (let i = 0, n = n_(60); i < n; i++) {
+        const k = rand();
+        put(PTS, [0, 1, 2].map((q) => from[q] + (to[q] - from[q]) * k), lit([0.45, 0.58, 0.38], rnd(0.7, 1)), ZERO, rand(), 0);
+      }
+      const r = rnd(0.018, 0.03);
+      for (let i = 0, n = n_(55); i < n; i++) {
+        const nn = norm([rnd(-1, 1), rnd(-1, 1), rnd(-1, 1)]);
+        const pt = [to[0] + nn[0] * r, to[1] + nn[1] * r, to[2] + nn[2] * r];
+        const d = Math.max(0, dot(nn, LIGHT));
+        put(PTS, pt, lit(mix3([1, 0.97, 0.95], [1, 0.9, 0.93], rand() * 0.4), 0.62 + 0.5 * d), ZERO, rand(), 0);
+      }
+      if (rand() < 0.5) {
+        const V = [rnd(-0.03, 0.03), rnd(0.01, 0.04), rnd(-0.01, 0.03)], seed = rand();
+        put(HAIR, to, [1, 0.95, 0.96], V, seed, 0);
+        put(HAIR, to, [1, 1, 1], V, seed, 1);
+      }
+      samples.push(to);
+    }
+  }
+
+  // Eucalipto "dólar": ramita con hojas redondas verde plateado.
+  function addEucalyptus(base, dir, L) {
+    const D = norm(dir);
+    const perp = norm([-D[1], D[0], 0]);
+    const bend = rnd(-0.3, 0.3);
+    const at = (t) => [0, 1, 2].map((q) => base[q] + D[q] * t * L + perp[q] * bend * t * t * L);
+    for (let i = 0, n = n_(900); i < n; i++) {
+      put(PTS, at(rand()), lit([0.38, 0.3, 0.26], rnd(0.75, 1.05)), ZERO, rand(), 0);
+    }
+    const leaves = 9;
+    for (let k = 0; k < leaves; k++) {
+      const t = 0.18 + (0.82 * k) / (leaves - 1);
+      const side = k % 2 ? 1 : -1;
+      const r = 0.11 * L * (1.15 - 0.55 * t);
+      const c0 = at(t);
+      const phi = Math.atan2(perp[1], perp[0]) + side * 0.25 + rnd(-0.3, 0.3);
+      const a = [Math.cos(phi), Math.sin(phi), 0];
+      const b = norm([-Math.sin(phi) * 0.8, Math.cos(phi) * 0.8, rnd(0.35, 0.7)]);
+      const center = [0, 1, 2].map((q) => c0[q] + side * perp[q] * r * 0.95);
+      const nrm = norm(cross(a, b));
+      const d = Math.abs(dot(nrm, LIGHT));
+      for (let i = 0, n = n_(320); i < n; i++) {
+        const ang = rnd(0, TAU), rr = Math.sqrt(rand());
+        const x = rr * Math.cos(ang) * r, y = rr * Math.sin(ang) * r;
+        const pt = [0, 1, 2].map((q) => center[q] + a[q] * x + b[q] * y);
+        let col = mix3([0.36, 0.5, 0.46], [0.66, 0.77, 0.72], 0.35 + 0.5 * rr);
+        if (Math.abs(y) < r * 0.05) col = mix3(col, [0.75, 0.82, 0.76], 0.5);
+        put(PTS, pt, lit(col, (0.5 + 0.6 * d) * rnd(0.9, 1.08)), ZERO, rand(), 0);
+      }
+      samples.push(center);
+    }
+  }
+
+  /* ---------------- luces ----------------
+     Van a GLOW y se dibujan aparte con mezcla aditiva y un sprite
+     redondo difuso: así brillan. vec.x = tamaño del halo,
+     vec.y = cuánto flota (0 = fijo, como las lucecitas de la guirnalda). */
+
+  function addFairyLights() {
+    const turns = 2.3, th0 = 0.6;
+    const along = (u) => conePoint(0.42 + 0.56 * u, th0 + u * TAU * turns, RIM_R * 1.035, 0);
+    for (let i = 0, n = n_(1800); i < n; i++) {
+      put(PTS, along(rand()), lit([0.62, 0.5, 0.3], rnd(0.6, 0.9)), ZERO, rand(), 0);
+    }
+    const bulbs = 34;
+    for (let k = 0; k < bulbs; k++) {
+      const p = along((k + 0.5) / bulbs);
+      const warm = rand() < 0.75 ? [1.0, 0.78, 0.42] : [1.0, 0.6, 0.62];
+      for (let i = 0; i < 18; i++) {
+        put(PTS, [p[0] + rnd(-0.012, 0.012), p[1] + rnd(-0.012, 0.012), p[2] + rnd(-0.012, 0.012)],
+          mix3(warm, [1, 1, 0.92], 0.6), ZERO, rand(), 0);
+      }
+      put(GLOW, p, warm, [rnd(15, 21), 0, 0], rand(), 0);
+    }
+  }
+
+  function addFireflies(count) {
+    for (let i = 0; i < count; i++) {
+      const p = [rnd(-1.7, 1.7), rnd(-0.9, 2.2), rnd(-0.7, 0.9)];
+      put(GLOW, p, rand() < 0.7 ? [1.0, 0.86, 0.55] : [1.0, 0.7, 0.8], [rnd(6, 11), rnd(0.08, 0.22), 0], rand(), 0);
+    }
+  }
+
+  /* ---------------- hilos de fondo ---------------- */
+
+  function addConnections(count) {
+    const bins = new Map(), bh = 0.022;
+    samples.forEach((p, i) => {
+      const k = Math.floor(p[1] / bh);
+      if (!bins.has(k)) bins.set(k, []);
+      bins.get(k).push(i);
+    });
+    let made = 0, guard = 0;
+    while (made < count && guard++ < 200000) {
+      const a = samples[(rand() * samples.length) | 0];
+      const row = bins.get(Math.floor(a[1] / bh) + ((rand() * 3) | 0) - 1);
+      if (!row) continue;
+      const b = samples[row[(rand() * row.length) | 0]];
+      const dx = Math.abs(a[0] - b[0]);
+      if (dx < 0.24 || dx > 1.48) continue;
+      const z = Math.min(a[2], b[2]) - rnd(0.22, 0.54), g = rnd(0.3, 0.88);
+      const col = [g, g * 0.92, g * 0.93];
+      put(CONN, [a[0], a[1], z], col, ZERO, rand(), 0);
+      put(CONN, [b[0], b[1], z], col, ZERO, rand(), 0);
+      made++;
+    }
+  }
+
+  /* ---------------- el ramo ---------------- */
+
+  const ROOT = [0, -2.5, -0.15];
+
+  function stemTo(c, a, rad = 0.028) {
+    const ax = norm(a);
+    addStem(c, [c[0] - ax[0] * 0.6, c[1] - ax[1] * 0.6 - 0.3, c[2] - ax[2] * 0.6], ROOT, rad, 2600);
+  }
+
+  function buildScene() {
+    seedRng(20261218);
+    PTS = []; HAIR = []; CONN = []; GLOW = []; samples = [];
+
+    const tulips = [
+      // casi verticales y cerrados en copa: así se lee "tulipán"
+      { c: [0.05, 1.45, -0.25], a: [0.05, 1.0, 0.35], L: 0.64, v: 'rose', open: -0.06 },
+      { c: [-1.0, 1.0, -0.2], a: [-0.4, 1.0, 0.35], L: 0.6, v: 'coral', open: -0.02 },
+      { c: [1.02, 1.02, -0.2], a: [0.4, 1.0, 0.35], L: 0.6, v: 'rose', open: -0.02 },
+    ];
+    const lilies = [
+      { c: [-0.8, 0.5, 0.06], a: [-0.6, 0.4, 0.7], L: 0.78 },
+      { c: [0.82, 0.54, 0.06], a: [0.6, 0.4, 0.7], L: 0.78 },
+    ];
+    const roses = [
+      { c: [0.0, 0.12, 0.45], a: [0.0, 0.32, 0.95], L: 0.66, v: 'pink', petals: 22 },
+      { c: [-0.58, -0.32, 0.32], a: [-0.4, 0.02, 0.92], L: 0.55, v: 'blush', petals: 20 },
+      { c: [0.6, -0.3, 0.32], a: [0.4, 0.02, 0.92], L: 0.55, v: 'blush', petals: 20 },
+    ];
+    const bud = { c: [-0.42, 1.62, -0.45], a: [-0.2, 0.95, 0.15], L: 0.5 };
+
+    for (const f of [...tulips, ...lilies, ...roses, bud]) stemTo(f.c, f.a);
+
+    addLeaf([-0.78, -0.62, 0.0], [-0.65, 0.65, 0.35], 3.0, 0.95, 0.22);
+    addLeaf([0.8, -0.6, 0.0], [0.65, 0.65, 0.35], 0.1, 0.95, 0.22);
+    addLeaf([-0.35, -0.5, -0.4], [-0.25, 0.92, -0.1], 2.4, 0.85, 0.2);
+    addLeaf([0.38, -0.5, -0.4], [0.25, 0.92, -0.1], 0.7, 0.85, 0.2);
+
+    // verde y relleno, detrás de las flores
+    addEucalyptus([-0.6, -0.55, -0.05], [-0.9, 0.45, 0.2], 1.45);
+    addEucalyptus([0.6, -0.55, -0.05], [0.9, 0.5, 0.2], 1.45);
+    addEucalyptus([-0.3, -0.5, -0.35], [-0.5, 1, 0.0], 1.6);
+    addEucalyptus([0.32, -0.5, -0.35], [0.55, 1, 0.0], 1.55);
+    addGyp([-0.4, -0.55, 0.05], [-0.55, 0.85, 0.3], 1.25);
+    addGyp([0.42, -0.55, 0.05], [0.55, 0.85, 0.3], 1.25);
+    addGyp([-0.15, -0.5, -0.2], [-0.3, 1, 0.1], 2.0);
+    addGyp([0.18, -0.5, -0.2], [0.32, 1, 0.05], 1.95);
+    addGyp([-0.7, -0.6, 0.1], [-0.95, 0.4, 0.35], 0.9);
+    addGyp([0.7, -0.6, 0.1], [0.95, 0.4, 0.35], 0.9);
+
+    addWrap();
+    addBow();
+    addFairyLights();
+    addFireflies(n_(70));
+
+    addLilyBud(bud.c, bud.a, bud.L);
+    for (const f of tulips) addTulip(f.c, f.a, f.L, f.v, f.open, 7000);
+    for (const f of lilies) addLily(f.c, f.a, f.L, 7000);
+    for (const f of roses) addRose(f.c, f.a, f.L, f.v, f.petals);
+
+    addConnections(n_(1800));
+  }
+
+  /* ---------------- shaders ---------------- */
+
+  const VS = `
+attribute vec3 aPos, aCol, aVec;
+attribute vec2 aSF;
+uniform mat3 uR;
+uniform float uT, uF, uAsp, uPs, uAlpha, uBias, uHair, uCamW, uCamY, uBloom, uGlow;
+varying vec4 vC;
+varying float vGlow;
+
+vec3 flow(vec3 p, float t) {
+  return vec3(
+    sin(p.y * 1.9 + t * 0.55) + 0.6 * sin(p.z * 3.1 + p.x * 1.3 + t * 0.37),
+    sin(p.x * 2.2 + t * 0.47 + 1.7) + 0.6 * sin(p.z * 2.7 - t * 0.41 + p.y * 0.9),
+    sin(p.x * 2.9 + p.y * 1.1 + t * 0.43) + 0.6 * sin(p.y * 2.5 - t * 0.52));
+}
+
+void main() {
+  float s = aSF.x, tip = aSF.y;
+  vec3 p = aPos;
+
+  // apertura escalonada: abajo y al centro primero, afuera y arriba después
+  float hN = clamp((p.y + 2.65) / 4.4, 0.0, 1.0);
+  float stagger = clamp(hN * 0.42 + length(p.xz) * 0.16 + s * 0.12, 0.0, 0.7);
+  float b = clamp((uBloom - stagger) / max(0.001, 1.0 - stagger), 0.0, 1.0);
+  float inv = 1.0 - b;
+  float unfurl = 1.0 - inv * inv * inv * (1.0 - 0.38 * sin(b * 3.14159265));
+
+  vec3 anchor = vec3(0.0, -2.55, -0.15);
+  vec3 rel = p - anchor;
+  float tw = (1.0 - unfurl) * 1.2;
+  rel.xz = mat2(cos(tw), -sin(tw), sin(tw), cos(tw)) * rel.xz;
+  rel.xz *= mix(0.06, 1.0, unfurl);
+  rel.y *= mix(0.14, 1.0, smoothstep(0.0, 0.85, unfurl));
+  p = anchor + rel;
+
+  // viento: más arriba, más se mueve
+  float wind = 0.25 + 0.75 * hN;
+  p += 0.034 * wind * flow(p, uT);
+  p += 0.009 * wind * flow(p * 3.7 + 4.0, uT * 1.9);
+
+  vec3 hv = aVec * uHair * (0.7 + 0.5 * sin(uT * 1.4 + s * 40.0));
+  hv += length(aVec) * 0.4 * vec3(sin(uT * 2.1 + s * 61.0), cos(uT * 1.7 + s * 47.0), sin(uT * 1.3 + s * 29.0));
+  p += tip * hv * unfurl;
+
+  // luciérnagas: flotan en órbitas lentas
+  p += uGlow * aVec.y * vec3(sin(uT * 0.45 + s * 31.0), 0.8 * sin(uT * 0.37 + s * 17.0), cos(uT * 0.41 + s * 23.0));
+
+  vec3 q = uR * p;
+  float w = uCamW - q.z;
+  gl_Position = vec4(q.x * uF / uAsp, (q.y + uCamY) * uF, (-q.z * 0.15 - uBias) * w, w);
+  gl_PointSize = uPs * (0.35 + 0.65 * unfurl) * uCamW / w * mix(1.0, aVec.x, uGlow);
+  float fade = smoothstep(0.0, 0.35, b);
+  vC = vec4(aCol * (0.45 + 0.55 * fade), uAlpha * fade * (1.0 - 0.45 * tip));
+  // titileo de las luces
+  vC.a *= mix(1.0, 0.55 + 0.45 * sin(uT * (1.3 + s * 2.4) + s * 70.0), uGlow);
+  vGlow = uGlow;
+}`;
+
+  const FS = `
+precision mediump float;
+varying vec4 vC;
+// varying y no uniform: un uniform compartido con distinta precisión
+// entre vértice y fragmento hace fallar el enlace del programa.
+varying float vGlow;
+void main() {
+  if (vGlow > 0.5) {
+    // sprite redondo: núcleo brillante + halo suave
+    vec2 q = gl_PointCoord * 2.0 - 1.0;
+    float d = dot(q, q);
+    if (d > 1.0) discard;
+    float a = (exp(-d * 3.2) * 0.55 + exp(-d * 30.0) * 1.2) * vC.a;
+    gl_FragColor = vec4(vC.rgb * a, a * 0.5);
+  } else {
+    gl_FragColor = vC;
+  }
+}`;
+
+  /* ---------------- montaje ---------------- */
+
+  let gl, canvas, prog, loc, U, B, container;
+  const CAM = { w: 7.6, y: 0.25, spanY: 2.55, spanX: 2.3 };
+
+  function build(cont) {
+    container = cont;
+    canvas = document.createElement('canvas');
+    canvas.style.cssText = 'position:absolute;left:-18%;top:-8%;width:136%;height:112%';
+    container.appendChild(canvas);
+    gl = canvas.getContext('webgl', { antialias: true, alpha: true, premultipliedAlpha: true });
+    if (!gl) {
+      container.textContent = '';
+      return;
+    }
+
+    // celulares: menos puntos
+    DENSITY = Math.min(screen.width, screen.height) < 600 ? 0.7 : 1;
+    buildScene();
+
+    const sh = (type, src) => {
+      const s = gl.createShader(type);
+      gl.shaderSource(s, src);
+      gl.compileShader(s);
+      if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s));
+      return s;
+    };
+    prog = gl.createProgram();
+    gl.attachShader(prog, sh(gl.VERTEX_SHADER, VS));
+    gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, FS));
+    gl.linkProgram(prog);
+    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(prog));
+    gl.useProgram(prog);
+
+    loc = {};
+    for (const n of ['aPos', 'aCol', 'aVec', 'aSF']) loc[n] = gl.getAttribLocation(prog, n);
+    U = {};
+    for (const n of ['uR', 'uT', 'uF', 'uAsp', 'uPs', 'uAlpha', 'uBias', 'uHair', 'uCamW', 'uCamY', 'uBloom', 'uGlow']) {
+      U[n] = gl.getUniformLocation(prog, n);
+    }
+    const upload = (arr) => {
+      const b = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, b);
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(arr), gl.STATIC_DRAW);
+      return { b, n: arr.length / 11 };
+    };
+    B = { pts: upload(PTS), hair: upload(HAIR), conn: upload(CONN), glow: upload(GLOW) };
+    PTS = HAIR = CONN = GLOW = samples = null; // liberar memoria
+  }
+
+  function bind(o) {
+    gl.bindBuffer(gl.ARRAY_BUFFER, o.b);
+    const S = 44;
+    gl.enableVertexAttribArray(loc.aPos); gl.vertexAttribPointer(loc.aPos, 3, gl.FLOAT, false, S, 0);
+    gl.enableVertexAttribArray(loc.aCol); gl.vertexAttribPointer(loc.aCol, 3, gl.FLOAT, false, S, 12);
+    gl.enableVertexAttribArray(loc.aVec); gl.vertexAttribPointer(loc.aVec, 3, gl.FLOAT, false, S, 24);
+    gl.enableVertexAttribArray(loc.aSF); gl.vertexAttribPointer(loc.aSF, 2, gl.FLOAT, false, S, 36);
+  }
+
+  function resize() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const w = Math.max(1, Math.round(canvas.clientWidth * dpr));
+    const h = Math.max(1, Math.round(canvas.clientHeight * dpr));
+    if (canvas.width !== w || canvas.height !== h) {
+      canvas.width = w;
+      canvas.height = h;
+    }
+    gl.viewport(0, 0, w, h);
+  }
+
+  function update(t) {
+    if (!gl || !B) return;
+    resize();
+
+    const ay = Math.sin(t * 0.23) * 0.12;
+    const ax = Math.sin(t * 0.17 + 1.0) * 0.04;
+    const cy = Math.cos(ay), sy = Math.sin(ay), cx = Math.cos(ax), sx = Math.sin(ax);
+    const R = [cy, sx * sy, -cx * sy, 0, cx, sx, sy, -sx * cy, cx * cy];
+
+    const asp = canvas.width / canvas.height;
+    const F = Math.min(CAM.w / CAM.spanY, (CAM.w * asp) / CAM.spanX);
+
+    gl.clearColor(0, 0, 0, 0);
+    gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+    gl.enable(gl.DEPTH_TEST);
+    gl.depthFunc(gl.LEQUAL);
+
+    gl.uniformMatrix3fv(U.uR, false, R);
+    gl.uniform1f(U.uT, t);
+    gl.uniform1f(U.uAsp, asp);
+    gl.uniform1f(U.uCamW, CAM.w);
+    gl.uniform1f(U.uCamY, CAM.y);
+    gl.uniform1f(U.uF, F);
+    gl.uniform1f(U.uPs, Math.max(1.5, (Math.min(canvas.height, canvas.width * 1.2) / 900) * 2.4));
+    gl.uniform1f(U.uHair, 1.0 + 0.45 * Math.sin(t * 0.55));
+    gl.uniform1f(U.uBloom, clamp((t - 0.1) / 3.9));
+
+    // 1) puntos opacos
+    gl.disable(gl.BLEND);
+    gl.depthMask(true);
+    gl.uniform1f(U.uAlpha, 1.0);
+    gl.uniform1f(U.uBias, 0.0);
+    bind(B.pts);
+    gl.drawArrays(gl.POINTS, 0, B.pts.n);
+
+    // 2) líneas translúcidas: hilos de fondo y pelitos
+    gl.enable(gl.BLEND);
+    gl.blendFuncSeparate(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA, gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+    gl.depthMask(false);
+    gl.uniform1f(U.uAlpha, 0.07);
+    bind(B.conn);
+    gl.drawArrays(gl.LINES, 0, B.conn.n);
+    gl.uniform1f(U.uAlpha, 0.72);
+    gl.uniform1f(U.uBias, 0.004);
+    bind(B.hair);
+    gl.drawArrays(gl.LINES, 0, B.hair.n);
+
+    // 3) luces: aditivo, respetan la profundidad pero no la escriben
+    gl.blendFunc(gl.ONE, gl.ONE);
+    gl.uniform1f(U.uGlow, 1.0);
+    gl.uniform1f(U.uAlpha, 1.0);
+    gl.uniform1f(U.uBias, 0.0);
+    bind(B.glow);
+    gl.drawArrays(gl.POINTS, 0, B.glow.n);
+    gl.uniform1f(U.uGlow, 0.0);
+  }
+
+  window.Bouquet = { build, update };
+})();
+</script>
+<script>
+/* ============================================================
+   letter.js — sobre + carta tríptico, en HTML/CSS 3D.
+
+   La carta es texto real (no imagen): nítido y legible en cualquier
+   pantalla. Está doblada en tres como una carta de verdad:
+
+     ┌────────┐  p-top   bisagra abajo; doblado = rotateX(-180)
+     ├────────┤  p-mid   fijo
+     ├────────┤  p-bot   bisagra arriba; doblado = rotateX(180)
+     └────────┘
+
+   Cada panel tiene una copia del texto completo desplazada, así el
+   texto corre continuo a través de los pliegues.
+
+   El estado es función del tiempo: update(t).
+   ============================================================ */
+(function () {
+  'use strict';
+
+  // [inicio, duración] en segundos
+  const T = {
+    envIn: [4.2, 0.9], // el sobre sube desde abajo
+    flap: [5.3, 0.8], // se abre la solapa
+    rise: [6.2, 1.1], // la carta sale del sobre
+    fly: [7.5, 1.2], // la carta viaja al centro y crece
+    top: [8.9, 1.0], // se despliega el panel de arriba
+    bot: [9.8, 1.0], // se despliega el panel de abajo
+    done: 10.9,
+  };
+
+  const clamp01 = (x) => (x < 0 ? 0 : x > 1 ? 1 : x);
+  const prog = (t, span) => clamp01((t - span[0]) / span[1]);
+  const lerp = (a, b, k) => a + (b - a) * k;
+  const easeOut = (x) => 1 - Math.pow(1 - x, 3);
+  const easeInOut = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+
+  const HEART = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" ' +
+    'd="M12 20.5s-7.3-4.4-9.4-8.9C1.1 8.4 3.1 5 6.5 5c2 0 3.6 1.1 4.5 2.6.1.2.3.2.4 0C12.4 6.1 14 5 16 5' +
+    'c3.4 0 5.4 3.4 3.9 6.6-2.1 4.5-7.9 8.9-7.9 8.9z"/></svg>';
+
+  const $ = {};
+  let L = null;
+
+  function div(cls, parent) {
+    const n = document.createElement('div');
+    n.className = cls;
+    parent.appendChild(n);
+    return n;
+  }
+
+  function fillContent(node) {
+    const c = window.CARTA || {};
+    const h = document.createElement('h1');
+    h.className = 'title';
+    h.textContent = c.title || '';
+    node.appendChild(h);
+
+    String(c.body || '').trim().split(/\n\s*\n/).forEach((par) => {
+      const p = document.createElement('p');
+      par.split('\n').forEach((line, i) => {
+        if (i) p.appendChild(document.createElement('br'));
+        p.appendChild(document.createTextNode(line.trim()));
+      });
+      node.appendChild(p);
+    });
+
+    const s = document.createElement('p');
+    s.className = 'signature';
+    s.textContent = c.signature || '';
+    node.appendChild(s);
+  }
+
+  function build(stage) {
+    $.back = div('env-back', stage);
+
+    $.letter = div('letter', stage);
+    $.shadow = div('letter-shadow', $.letter);
+    $.sheet = div('sheet', $.letter);
+    $.panels = {};
+    ['mid', 'bot', 'top'].forEach((name) => {
+      const p = div('panel p-' + name, $.sheet);
+      const front = div('face front', p);
+      fillContent(div('content', front));
+      const fshade = div('shade', front);
+      const back = div('face back', p);
+      const bshade = div('shade', back);
+      $.panels[name] = { p, fshade, bshade, back };
+    });
+    const label = document.createElement('div');
+    label.className = 'back-label';
+    label.textContent = (window.CARTA || {}).to || '';
+    $.panels.top.back.insertBefore(label, $.panels.top.bshade);
+
+    $.front = div('env-front', stage);
+    div('env-front-inner', $.front);
+
+    $.flap = div('env-flap', stage);
+    $.flapInner = div('flap-inner', $.flap);
+    $.flapSeal = div('flap-seal', $.flap);
+    div('seal', $.flapSeal).innerHTML = HEART;
+
+    // copia invisible para medir si el texto entra
+    $.measureBox = div('measure-box', stage);
+    $.measure = div('content', $.measureBox);
+    fillContent($.measure);
+  }
+
+  // Achica la letra hasta que el texto entre en la hoja.
+  function fit() {
+    if (!L) return;
+    const root = document.documentElement;
+    let fs = Math.max(12, Math.min(19, L.W / 23));
+    for (let i = 0; i < 60; i++) {
+      root.style.setProperty('--fs', fs + 'px');
+      if ($.measure.scrollHeight <= $.measure.clientHeight + 1 || fs <= 9) break;
+      fs -= 0.25;
+    }
+  }
+
+  function layout(vw, vh) {
+    const W = Math.round(Math.min(vw * 0.9, 460, (vh * 0.9) / 1.38));
+    // En pantallas angostas la hoja se estira hacia abajo: más lugar = letra más grande.
+    const H = Math.round(Math.max(W * 1.38, Math.min(vh * 0.86, W * 1.75)));
+    const EW = Math.round(Math.min(vw * 0.72, 340, (vh * 0.45) / 0.62));
+    const EH = Math.round(EW * 0.62);
+    L = { vw, vh, W, H, EW, EH, envLeft: (vw - EW) / 2, envTop: vh * 0.955 - EH, s0: (EW * 0.9) / W };
+
+    const root = document.documentElement;
+    root.style.setProperty('--w', W + 'px');
+    root.style.setProperty('--ew', EW + 'px');
+
+    $.letter.style.width = W + 'px';
+    $.letter.style.height = H + 'px';
+    $.measureBox.style.width = W + 'px';
+    $.measureBox.style.height = H + 'px';
+    for (const n of [$.back, $.front]) {
+      n.style.width = EW + 'px';
+      n.style.height = EH + 'px';
+    }
+    $.flap.style.width = EW + 'px';
+    $.flap.style.height = Math.round(EH * 0.6) + 'px';
+
+    fit();
+  }
+
+  // sombreado de un panel según su ángulo: más oscuro cuanto más de canto
+  function shade(deg) {
+    const x = Math.abs(deg);
+    return x <= 90 ? (0.38 * x) / 90 : (0.38 * (180 - x)) / 90;
+  }
+
+  // hide: 0 = carta a la vista, 1 = carta guardada (se ve solo el ramo)
+  function update(t, hide = 0) {
+    if (!L) return;
+    const { vw, vh, W, H, EW, EH, envLeft, envTop, s0 } = L;
+
+    /* ---- sobre ---- */
+    const ein = easeOut(prog(t, T.envIn));
+    const fly = easeInOut(prog(t, T.fly));
+    const envY = envTop + (1 - ein) * (EH + vh * 0.12) + fly * EH * 1.3;
+    // El sobre entra deslizándose desde fuera de pantalla, sin fundido:
+    // si sus piezas fueran semitransparentes, la carta se vería a través.
+    const envOp = (t >= T.envIn[0] ? 1 : 0) * (1 - easeOut(prog(t, T.fly)));
+    for (const n of [$.back, $.front, $.flap]) {
+      n.style.transform = `translate3d(${envLeft}px, ${envY}px, 0)`;
+      n.style.opacity = envOp;
+    }
+
+    const fa = 180 * easeInOut(prog(t, T.flap));
+    const ft = `perspective(${EW * 2.5}px) rotateX(${fa}deg)`;
+    const open = fa > 90;
+    $.flapInner.style.transform = ft;
+    $.flapSeal.style.transform = ft;
+    $.flapInner.classList.toggle('open', open);
+    $.flapSeal.style.opacity = open ? 0 : 1;
+    $.flap.style.zIndex = open ? 1 : 5;
+
+    /* ---- carta: posición ---- */
+    const folded = (H / 3) * s0; // alto de la carta doblada, dentro del sobre
+    const cyIn = envY + EH * 0.6;
+    const cyOut = envTop - folded / 2 - EH * 0.05;
+    const r = easeInOut(prog(t, T.rise));
+    const hk = easeInOut(clamp01(hide));
+    const cy = lerp(lerp(cyIn, cyOut, r), vh / 2, fly) + hk * (vh / 2 + H * 0.6);
+    const s = lerp(s0, 1, fly);
+    const rot = -3 * Math.sin(Math.PI * fly) + 4 * Math.sin(Math.PI * hk);
+    $.letter.style.transform =
+      `translate3d(${vw / 2 - W / 2}px, ${cy - H / 2}px, 0) rotate(${rot}deg) scale(${s})`;
+    $.letter.style.opacity = t < T.fly[0] ? envOp : 1;
+    // dentro del sobre va entre el fondo y el bolsillo; afuera, encima de todo
+    $.letter.style.zIndex = t >= T.rise[0] + T.rise[1] ? 6 : 3;
+
+    /* ---- carta: pliegues ---- */
+    const a = easeInOut(prog(t, T.top));
+    const b = easeInOut(prog(t, T.bot));
+    const ta = -180 * (1 - a);
+    const ba = 180 * (1 - b);
+    const P = $.panels;
+    // translateZ separa apenas los paneles doblados para que no parpadeen
+    P.top.p.style.transform = `translateZ(${2 * (1 - a)}px) rotateX(${ta}deg)`;
+    P.bot.p.style.transform = `translateZ(${1 - b}px) rotateX(${ba}deg)`;
+    P.top.fshade.style.opacity = P.top.bshade.style.opacity = shade(ta);
+    P.bot.fshade.style.opacity = P.bot.bshade.style.opacity = shade(ba);
+
+    // sombra proyectada: sigue lo que la hoja ocupa en pantalla
+    const ph = H / 3;
+    const up = Math.abs(ta) < 90 ? ph * Math.cos((ta * Math.PI) / 180) : 0;
+    const dn = Math.abs(ba) < 90 ? ph * Math.cos((ba * Math.PI) / 180) : 0;
+    $.shadow.style.top = ph - up + 'px';
+    $.shadow.style.height = ph + up + dn + 'px';
+    $.shadow.style.opacity = 0.35 + 0.65 * fly;
+  }
+
+  window.Letter = { T, build, layout, update, fit };
+})();
+</script>
+<script>
+/* ============================================================
+   main.js — monta la escena y corre el reloj.
+
+   - index.html#t=9   congela la escena en el segundo 9 (para revisar
+                      un instante o sacar capturas).
+   - Doble toque / doble click reinicia la animación.
+   ============================================================ */
+(function () {
+  'use strict';
+
+  const stage = document.getElementById('stage');
+  const hint = document.getElementById('hint');
+
+  const glow = document.createElement('div');
+  glow.className = 'glow';
+  stage.appendChild(glow);
+
+  const bouquet = document.createElement('div');
+  bouquet.className = 'bouquet';
+  stage.appendChild(bouquet);
+
+  Bouquet.build(bouquet);
+  Letter.build(stage);
+
+  const T = Letter.T;
+  const clamp01 = (x) => (x < 0 ? 0 : x > 1 ? 1 : x);
+  const easeInOut = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+
+  function layout() {
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+    const bh = Math.min(vh * 0.8, vw * 1.3);
+    const bw = (bh * 400) / 540;
+    Object.assign(bouquet.style, {
+      width: bw + 'px', height: bh + 'px',
+      left: (vw - bw) / 2 + 'px', top: vh * 0.03 + 'px',
+    });
+    const gs = bw * 1.25;
+    Object.assign(glow.style, {
+      width: gs + 'px', height: gs + 'px',
+      left: (vw - gs) / 2 + 'px', top: vh * 0.03 + bh * 0.33 - gs / 2 + 'px',
+    });
+    Letter.layout(vw, vh);
+  }
+
+  function render(t) {
+    Bouquet.update(t);
+    Letter.update(t, hide);
+
+    // cuando la carta pasa al frente, el ramo se va al fondo
+    // (y vuelve al frente cuando la carta se guarda)
+    const fly = easeInOut(clamp01((t - T.fly[0]) / T.fly[1])) * (1 - easeInOut(hide));
+    bouquet.style.opacity = 1 - 0.72 * fly;
+    // con la carta guardada, el ramo baja al centro y crece un poco
+    const hk = t > T.fly[0] ? easeInOut(hide) : 0;
+    const dy = (window.innerHeight / 2 - (bouquet.offsetTop + bouquet.offsetHeight * 0.45)) * hk;
+    bouquet.style.transform = `translateY(${dy}px) scale(${(1 - 0.04 * fly) * (1 + 0.12 * hk)})`;
+    glow.style.transform = `translateY(${dy}px)`;
+    glow.style.opacity = 1 - 0.6 * fly;
+    hint.classList.toggle('show', t > T.done + 0.6);
+    hint.textContent = hideTarget ? 'Toca para ver la carta' : 'Toca para ver el ramo · doble toque para repetir';
+  }
+
+  const hp = new URLSearchParams(location.hash.replace(/^#/, ''));
+  const frozen = hp.has('t') ? parseFloat(hp.get('t')) : null;
+
+  // Un toque guarda/saca la carta. #t=12&view=ramo congela con la carta guardada.
+  let hideTarget = hp.get('view') === 'ramo' ? 1 : 0;
+  let hide = hideTarget;
+  const HIDE_SECONDS = 0.9;
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Con "reducir movimiento" se muestra directo el estado final.
+  const startOffset = reduceMotion ? T.done * 1000 : 0;
+  let t0 = performance.now() - startOffset;
+  const now = () => (frozen != null ? frozen : (performance.now() - t0) / 1000);
+
+  layout();
+  render(now());
+
+  window.addEventListener('resize', () => {
+    layout();
+    render(now());
+  });
+
+  // La tipografía web llega después: hay que volver a medir el texto.
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(() => {
+      Letter.fit();
+      render(now());
+    });
+  }
+
+  if (frozen == null) {
+    // Toque simple = alternar carta/ramo (solo cuando la carta ya está abierta).
+    // Doble toque = reiniciar. El toque simple espera un instante para
+    // saber si viene un segundo toque.
+    const DOUBLE_MS = 300;
+    let lastTap = 0;
+    let pending = null;
+    stage.addEventListener('pointerup', () => {
+      const tNow = performance.now();
+      if (tNow - lastTap < DOUBLE_MS) {
+        clearTimeout(pending);
+        pending = null;
+        lastTap = 0;
+        t0 = tNow - startOffset;
+        hideTarget = 0;
+        hide = 0;
+        return;
+      }
+      lastTap = tNow;
+      pending = setTimeout(() => {
+        pending = null;
+        if (now() > T.done) hideTarget = hideTarget ? 0 : 1;
+      }, DOUBLE_MS);
+    });
+
+    let last = performance.now();
+    const frame = (ts) => {
+      const dt = Math.min(0.1, (ts - last) / 1000);
+      last = ts;
+      const step = dt / HIDE_SECONDS;
+      hide = hideTarget ? Math.min(1, hide + step) : Math.max(0, hide - step);
+      render(now());
+      requestAnimationFrame(frame);
+    };
+    requestAnimationFrame(frame);
+  }
+})();
+</script>
 </body>
 </html>
